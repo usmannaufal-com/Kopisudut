@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kopi Sudut Ruko — Ngopi Hangat & Nyaman di Sudut Kota</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1f3b2e">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Playfair Display -->
@@ -766,6 +769,16 @@
             updateCartUI();
             if (window.lucide) lucide.createIcons();
         });
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+                // Simpan halaman dan pustaka pada kunjungan pertama agar bisa dibuka offline
+                const urls = [location.href, ...performance.getEntriesByType('resource').map(r => r.name)];
+                caches.open('kopisudut-v1').then(c => urls.forEach(u =>
+                    fetch(u, { mode: u.startsWith(location.origin) ? 'same-origin' : 'no-cors' }).then(r => c.put(u, r)).catch(() => {})));
+            });
+        }
     </script>
 </body>
 </html>
