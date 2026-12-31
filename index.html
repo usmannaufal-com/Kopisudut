@@ -667,6 +667,33 @@
 
         // ===== Pengaturan Menu (tersimpan di perangkat ini) =====
         const MENU_KEY = 'kopisudut-menu-v1';
+        // ISI BARIS INI dengan URL database Firebase agar menu sama di semua HP
+        const DB_URL = 'https://kopisudut-a79aa-default-rtdb.asia-southeast1.firebasedatabase.app';   // contoh: https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app
+        const online = () => Boolean(DB_URL);
+        const menuURL = () => DB_URL.replace(/\/+$/, '') + '/menu.json';
+
+        function applyMenu(list) {
+            localStorage.setItem(MENU_KEY, JSON.stringify(list));
+            menuItems.splice(0, menuItems.length, ...list);
+            // Samakan isi keranjang dengan menu terbaru
+            cart = cart.filter(c => list.some(m => m.id === c.id))
+                       .map(c => ({ ...list.find(m => m.id === c.id), qty: c.qty }));
+            updateCartUI();
+        }
+        // Menu online disimpan sebagai teks JSON; null berarti belum pernah diisi
+        async function fetchMenu() {
+            const res = await fetch(menuURL(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('baca');
+            const data = await res.json();
+            return data === null ? null : normalizeMenu(JSON.parse(data));
+        }
+        async function syncMenu() {
+            if (!online()) return;
+            try {
+                const list = await fetchMenu();
+                if (list && JSON.stringify(list) !== JSON.stringify(menuItems)) applyMenu(list);
+            } catch (e) {} // offline: pakai salinan terakhir di HP
+        }
         const CATEGORIES = ['Kopi', 'Non-Kopi', 'Camilan'];
         const NO_IMG = 'https://placehold.co/600x600/5c3a25/f5efe6?text=Menu';
         const clean = t => String(t).replace(/[<>"`\\]/g, '').trim();
@@ -689,16 +716,28 @@
                 if (raw) menuItems.splice(0, menuItems.length, ...normalizeMenu(JSON.parse(raw)));
             } catch (e) {}
         }
-        function storeMenu(list, msg) {
-            try { localStorage.setItem(MENU_KEY, JSON.stringify(list)); }
-            catch (e) { showToast('Gagal simpan, memori penuh'); return false; }
-            menuItems.splice(0, menuItems.length, ...list);
-            // Samakan isi keranjang dengan menu terbaru
-            cart = cart.filter(c => list.some(m => m.id === c.id))
-                       .map(c => ({ ...list.find(m => m.id === c.id), qty: c.qty }));
-            updateCartUI();
-            showToast(msg);
-            return true;
+        // change() menerima menu terbaru lalu mengembalikan menu yang sudah diubah
+        let saving = false;
+        async function storeMenu(change, msg) {
+            if (saving) return false;
+            saving = true;
+            try {
+                let list;
+                if (online()) {
+                    showToast('Menyimpan...');
+                    list = change((await fetchMenu()) || menuItems);
+                    const res = await fetch(menuURL(), { method: 'PUT', body: JSON.stringify(JSON.stringify(list)) });
+                    if (!res.ok) throw new Error('tulis');
+                } else {
+                    list = change(menuItems);
+                }
+                applyMenu(list);
+                showToast(msg);
+                return true;
+            } catch (e) {
+                showToast(online() ? 'Gagal simpan, cek internet' : 'Gagal simpan, memori penuh');
+                return false;
+            } finally { saving = false; }
         }
 
         const field = 'w-full px-3 py-2 text-sm rounded-xl border border-coffee-200 bg-white';
@@ -720,7 +759,8 @@
         }
         function settingsHTML() {
             draftImg = {};
-            return `<p class="text-sm text-coffee-700">Ubah lalu tekan Simpan di tiap menu. Perubahan hanya berlaku di HP/perangkat ini.</p>` +
+            const note = online() ? 'Perubahan berlaku di semua HP.' : 'Perubahan hanya berlaku di HP/perangkat ini.';
+            return `<p class="text-sm text-coffee-700">Ubah lalu tekan Simpan di tiap menu. ${note}</p>` + 
                 card(`<p class="font-bold mb-3">Menu Baru</p>` + menuForm({})) +
                 menuItems.map(m => card(menuForm(m))).join('') +
                 card(`<p class="font-bold mb-2">Cadangan / pindah HP</p><div class="flex flex-wrap items-center gap-2">${action('Unduh Cadangan', 'exportMenu()')}
@@ -747,7 +787,7 @@
             img.src = url;
         }
         // Simpan hanya satu kartu; isian di kartu lain dibiarkan
-        function saveItem(key) {
+        async function saveItem(key) {
             const name = clean(document.getElementById('name-' + key).value);
             const price = document.getElementById('price-' + key).value;
             if (!name || price === '' || Number(price) < 0) { showToast('Isi nama dan harga dulu'); return; }
@@ -757,12 +797,12 @@
                 category: document.getElementById('cat-' + key).value,
                 img: draftImg[key] || (old ? old.img : NO_IMG)
             };
-            const list = old ? menuItems.map(m => m === old ? item : m) : [...menuItems, item];
-            if (storeMenu(list, 'Menu disimpan') && !old) openPanel('settings');
+            const change = list => list.some(m => m.id === item.id) ? list.map(m => m.id === item.id ? item : m) : [...list, item];
+            if (await storeMenu(change, 'Menu disimpan') && !old) openPanel('settings');
         }
-        function deleteItem(id) {
+        async function deleteItem(id) {
             if (!confirm('Hapus menu ini?')) return;
-            if (storeMenu(menuItems.filter(m => m.id !== id), 'Menu dihapus')) openPanel('settings');
+            if (await storeMenu(list => list.filter(m => m.id !== id), 'Menu dihapus')) openPanel('settings');
         }
         function exportMenu() {
             const a = document.createElement('a');
@@ -774,7 +814,7 @@
             try {
                 const list = normalizeMenu(JSON.parse(await input.files[0].text()));
                 if (!confirm('Ganti semua menu dengan isi cadangan?')) return;
-                if (storeMenu(list, 'Menu dipulihkan')) openPanel('settings');
+                if (await storeMenu(() => list, 'Menu dipulihkan')) openPanel('settings');
             } catch (e) { showToast('File cadangan tidak valid'); }
         }
 
@@ -919,6 +959,10 @@
             renderMenu();
             updateCartUI();
             if (window.lucide) lucide.createIcons();
+            // Ambil menu online saat dibuka, saat kembali ke aplikasi, dan tiap 30 detik
+            syncMenu();
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) syncMenu(); });
+            setInterval(syncMenu, 30000);
         });
     </script>
     <script>
