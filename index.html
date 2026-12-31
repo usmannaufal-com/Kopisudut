@@ -119,6 +119,7 @@
             <button onclick="openPanel('history')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="history" class="w-4 h-4 text-forest-800"></i>History</button>
             <button onclick="openPanel('settlement')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="wallet" class="w-4 h-4 text-forest-800"></i>Settlement</button>
             <button onclick="openPanel('report')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="bar-chart-3" class="w-4 h-4 text-forest-800"></i>Report</button>
+            <button onclick="openPanel('settings')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="settings" class="w-4 h-4 text-forest-800"></i>Pengaturan Menu</button>
             <button onclick="showPage('tentang')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="info" class="w-4 h-4 text-forest-800"></i>Tentang</button>
             <button onclick="showPage('lokasi')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="map-pin" class="w-4 h-4 text-forest-800"></i>Lokasi & Kontak</button>
         </div>
@@ -664,6 +665,119 @@
             printHTML(receiptHTML(sale));
         }
 
+        // ===== Pengaturan Menu (tersimpan di perangkat ini) =====
+        const MENU_KEY = 'kopisudut-menu-v1';
+        const CATEGORIES = ['Kopi', 'Non-Kopi', 'Camilan'];
+        const NO_IMG = 'https://placehold.co/600x600/5c3a25/f5efe6?text=Menu';
+        const clean = t => String(t).replace(/[<>"`\\]/g, '').trim();
+        let draftImg = {};
+
+        // Data tersimpan atau file cadangan dirapikan dulu sebelum dipakai
+        function normalizeMenu(list) {
+            if (!Array.isArray(list)) throw new Error('format');
+            return list.map((m, n) => ({
+                id: Number(m.id) || Date.now() + n,
+                name: clean(m.name) || 'Tanpa nama',
+                price: Math.max(0, Math.round(Number(m.price) || 0)),
+                category: CATEGORIES.includes(m.category) ? m.category : 'Kopi',
+                img: clean(m.img) || NO_IMG
+            }));
+        }
+        function loadMenu() {
+            try {
+                const raw = localStorage.getItem(MENU_KEY);
+                if (raw) menuItems.splice(0, menuItems.length, ...normalizeMenu(JSON.parse(raw)));
+            } catch (e) {}
+        }
+        function storeMenu(list, msg) {
+            try { localStorage.setItem(MENU_KEY, JSON.stringify(list)); }
+            catch (e) { showToast('Gagal simpan, memori penuh'); return false; }
+            menuItems.splice(0, menuItems.length, ...list);
+            // Samakan isi keranjang dengan menu terbaru
+            cart = cart.filter(c => list.some(m => m.id === c.id))
+                       .map(c => ({ ...list.find(m => m.id === c.id), qty: c.qty }));
+            updateCartUI();
+            showToast(msg);
+            return true;
+        }
+
+        const field = 'w-full px-3 py-2 text-sm rounded-xl border border-coffee-200 bg-white';
+        function menuForm(m) {
+            const key = m.id || 'new';
+            return `<div class="flex gap-3">
+                <label class="shrink-0 cursor-pointer text-center">
+                    <img id="img-${key}" src="${m.img || NO_IMG}" alt="" class="w-20 h-20 rounded-xl object-cover bg-coffee-200">
+                    <span class="block text-xs font-semibold text-forest-800 mt-1">Ganti foto</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="pickImage(this, '${key}')">
+                </label>
+                <div class="flex-1 min-w-0 space-y-2">
+                    <input id="name-${key}" value="${m.name || ''}" placeholder="Nama menu" aria-label="Nama menu" class="${field}">
+                    <input id="price-${key}" type="number" min="0" inputmode="numeric" value="${m.price ?? ''}" placeholder="Harga" aria-label="Harga" class="${field}">
+                    <select id="cat-${key}" aria-label="Kategori" class="${field}">${CATEGORIES.map(c => `<option ${c === m.category ? 'selected' : ''}>${c}</option>`).join('')}</select>
+                </div>
+            </div>
+            <div class="flex gap-2 mt-3">${action(m.id ? 'Simpan' : 'Tambah Menu', `saveItem('${key}')`, true)}${m.id ? action('Hapus', `deleteItem(${m.id})`) : ''}</div>`;
+        }
+        function settingsHTML() {
+            draftImg = {};
+            return `<p class="text-sm text-coffee-700">Ubah lalu tekan Simpan di tiap menu. Perubahan hanya berlaku di HP/perangkat ini.</p>` +
+                card(`<p class="font-bold mb-3">Menu Baru</p>` + menuForm({})) +
+                menuItems.map(m => card(menuForm(m))).join('') +
+                card(`<p class="font-bold mb-2">Cadangan / pindah HP</p><div class="flex flex-wrap items-center gap-2">${action('Unduh Cadangan', 'exportMenu()')}
+                    <label class="px-4 py-2 rounded-full text-sm font-semibold bg-coffee-100 text-coffee-900 cursor-pointer">Pulihkan<input type="file" accept=".json,application/json" class="hidden" onchange="importMenu(this)"></label></div>`);
+        }
+
+        // Foto dipotong persegi dan dikecilkan supaya muat di memori HP
+        function pickImage(input, key) {
+            const file = input.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                const side = Math.min(img.width, img.height);
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 400;
+                canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 400, 400);
+                draftImg[key] = canvas.toDataURL('image/jpeg', 0.75);
+                document.getElementById('img-' + key).src = draftImg[key];
+                URL.revokeObjectURL(url);
+                showToast('Foto siap, tekan tombol simpan');
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); showToast('Foto tidak bisa dibaca'); };
+            img.src = url;
+        }
+        // Simpan hanya satu kartu; isian di kartu lain dibiarkan
+        function saveItem(key) {
+            const name = clean(document.getElementById('name-' + key).value);
+            const price = document.getElementById('price-' + key).value;
+            if (!name || price === '' || Number(price) < 0) { showToast('Isi nama dan harga dulu'); return; }
+            const old = menuItems.find(m => String(m.id) === key);
+            const item = {
+                id: old ? old.id : Date.now(), name, price: Math.round(Number(price)),
+                category: document.getElementById('cat-' + key).value,
+                img: draftImg[key] || (old ? old.img : NO_IMG)
+            };
+            const list = old ? menuItems.map(m => m === old ? item : m) : [...menuItems, item];
+            if (storeMenu(list, 'Menu disimpan') && !old) openPanel('settings');
+        }
+        function deleteItem(id) {
+            if (!confirm('Hapus menu ini?')) return;
+            if (storeMenu(menuItems.filter(m => m.id !== id), 'Menu dihapus')) openPanel('settings');
+        }
+        function exportMenu() {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(menuItems)], { type: 'application/json' }));
+            a.download = 'menu-kopisudut.json';
+            a.click();
+        }
+        async function importMenu(input) {
+            try {
+                const list = normalizeMenu(JSON.parse(await input.files[0].text()));
+                if (!confirm('Ganti semua menu dengan isi cadangan?')) return;
+                if (storeMenu(list, 'Menu dipulihkan')) openPanel('settings');
+            } catch (e) { showToast('File cadangan tidak valid'); }
+        }
+
         // ===== Panel =====
         const card = html => `<div class="bg-white border border-coffee-200 rounded-2xl p-4">${html}</div>`;
         const line = (a, b, cls = '') => `<div class="flex justify-between gap-3 text-sm py-0.5 ${cls}"><span>${a}</span><span class="shrink-0">${b}</span></div>`;
@@ -678,6 +792,8 @@
             let data;
             try { data = loadData(); } catch (e) { showToast('Data tidak bisa dibaca'); return; }
             let html = '';
+
+            if (type === 'settings') html = settingsHTML();
 
             if (type === 'history') {
                 html = newestDays(data.sales).map(([, list]) => {
@@ -717,9 +833,10 @@
                 }).join('');
             }
 
-            document.getElementById('panel-title').textContent = { history: 'History', settlement: 'Settlement', report: 'Report' }[type];
+            document.getElementById('panel-title').textContent = { history: 'History', settlement: 'Settlement', report: 'Report', settings: 'Pengaturan Menu' }[type];
             document.getElementById('panel-body').innerHTML = html;
             document.getElementById('panel').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
             document.body.classList.add('overflow-hidden');
         }
         function closePanel() {
@@ -798,6 +915,7 @@
 
         // Inisialisasi saat halaman dimuat
         window.addEventListener('DOMContentLoaded', () => {
+            loadMenu();
             renderMenu();
             updateCartUI();
             if (window.lucide) lucide.createIcons();
