@@ -47,6 +47,28 @@
         }
     </script>
     <style>
+        /* Animasi pembuka (splash screen) */
+        #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1f3b2e; color: #fbf8f4; animation: splash-out .5s ease 1.8s forwards; }
+        #splash .logo { width: 88px; height: 88px; border-radius: 24px; background: #fbf8f4; color: #1f3b2e; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(0,0,0,.3); animation: splash-pop .7s cubic-bezier(.2,1.6,.4,1) both; }
+        #splash .logo svg { width: 44px; height: 44px; }
+        #splash .name { font: 700 24px 'Playfair Display', serif; animation: splash-up .6s ease .35s both; }
+        #splash .sub { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #d8c2a3; animation: splash-up .6s ease .5s both; }
+        #splash .bar { width: 120px; height: 3px; margin-top: 14px; border-radius: 9px; overflow: hidden; background: rgba(251,248,244,.18); }
+        #splash .bar::after { content: ''; display: block; height: 100%; background: #c39f76; transform-origin: left; animation: splash-load 1.5s ease .2s both; }
+        @keyframes splash-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+        @keyframes splash-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @keyframes splash-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes splash-out { to { opacity: 0; visibility: hidden; transform: scale(1.06); } }
+
+        /* Efek cahaya lewat di semua halaman */
+        #shine { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+        #shine::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,205,120,.14) 35%, rgba(255,255,255,.38) 50%, rgba(255,205,120,.14) 65%, transparent); transform: translateX(-150%) skewX(-18deg); animation: shine 4.5s ease-in-out 2.2s infinite; }
+        @keyframes shine { 0% { transform: translateX(-150%) skewX(-18deg); } 55%, 100% { transform: translateX(350%) skewX(-18deg); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            #splash .logo, #splash .name, #splash .sub, #splash .bar::after { animation: none; }
+            #shine { display: none; }
+        }
         #print-area { display: none; }
         #print-area p, #print-area h1 { margin: 0; }
         @media print {
@@ -66,6 +88,17 @@
     </style>
 </head>
 <body class="bg-coffee-50 text-coffee-950 font-sans antialiased selection:bg-forest-800 selection:text-coffee-50">
+
+    <!-- Animasi pembuka -->
+    <div id="splash" aria-hidden="true">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg></div>
+        <div class="name">Kopi Sudut Ruko</div>
+        <div class="sub">Kasir</div>
+        <div class="bar"></div>
+    </div>
+    <!-- Efek cahaya lewat -->
+    <div id="shine" aria-hidden="true"></div>
+
 
     <!-- Header Kasir -->
     <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-50/95 backdrop-blur-md border-b border-coffee-200">
