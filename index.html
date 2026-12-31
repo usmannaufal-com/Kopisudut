@@ -43,165 +43,69 @@
             }
         }
     </script>
+    <style>
+        #print-area { display: none; }
+        @media print {
+            @page { margin: 4mm; }
+            body { background: #fff !important; }
+            body > *:not(#print-area) { display: none !important; }
+            #print-area { display: block; max-width: 72mm; margin: 0 auto; color: #000; font: 12px/1.4 monospace; }
+            #print-area h1 { font-size: 15px; font-weight: bold; text-align: center; }
+            #print-area p.c { text-align: center; }
+            #print-area hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+            #print-area table { width: 100%; border-collapse: collapse; }
+            #print-area td { vertical-align: top; }
+            #print-area td:last-child { text-align: right; white-space: nowrap; padding-left: 6px; }
+            #print-area .b { font-weight: bold; }
+        }
+    </style>
 </head>
 <body class="bg-coffee-50 text-coffee-950 font-sans antialiased selection:bg-forest-800 selection:text-coffee-50">
 
-    <!-- Navbar / Header -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-50/90 backdrop-blur-md border-b border-coffee-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#beranda" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-50 flex items-center justify-center shadow-sm group-hover:bg-coffee-800 transition-colors">
-                        <i data-lucide="coffee" class="w-5 h-5"></i>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg sm:text-xl leading-none text-coffee-900">Kopi Sudut Ruko</span>
-                        <span class="text-[11px] uppercase tracking-widest text-coffee-600 mt-0.5">Espresso & Ruang WFC</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-coffee-800">
-                    <a href="#beranda" class="hover:text-forest-800 transition-colors">Beranda</a>
-                    <a href="#menu" class="hover:text-forest-800 transition-colors">Menu</a>
-                    <a href="#tentang" class="hover:text-forest-800 transition-colors">Tentang</a>
-                    <a href="#lokasi" class="hover:text-forest-800 transition-colors">Lokasi & Kontak</a>
-                </nav>
-
-                <!-- Action Buttons -->
-                <div class="flex items-center gap-3">
-                    <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-forest-800 hover:bg-forest-900 text-coffee-50 text-sm font-medium px-4 py-2.5 rounded-full shadow-sm transition-all active:scale-95">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Pesan</span>
-                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-coffee-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
-                    </button>
-                    <!-- Mobile Menu Toggle -->
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-coffee-900 hover:bg-coffee-100 transition-colors" aria-label="Buka Menu Navigasi">
-                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
+    <!-- Header Kasir -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-50/95 backdrop-blur-md border-b border-coffee-200">
+        <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-16">
+            <button onclick="showPage('menu')" class="flex items-center gap-3 text-left">
+                <span class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-50 flex items-center justify-center"><i data-lucide="coffee" class="w-5 h-5"></i></span>
+                <span class="flex flex-col">
+                    <span class="font-serif font-bold text-lg leading-none text-coffee-900">Kopi Sudut Ruko</span>
+                    <span class="text-[11px] uppercase tracking-widest text-coffee-600 mt-0.5">Kasir</span>
+                </span>
+            </button>
+            <button onclick="toggleMobileMenu()" class="p-2 rounded-xl text-coffee-900 hover:bg-coffee-100" aria-label="Buka Menu">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
         </div>
-
-        <!-- Mobile Navigation Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-coffee-50 border-t border-coffee-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
-            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Beranda</a>
-            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Menu Andalan</a>
-            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Tentang & Suasana Ruko</a>
-            <a href="#lokasi" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Lokasi & Kontak</a>
+        <div id="mobile-menu" class="hidden absolute right-2 top-16 w-60 bg-white border border-coffee-200 rounded-2xl p-2 shadow-xl">
+            <button onclick="showPage('menu')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="layout-grid" class="w-4 h-4 text-forest-800"></i>Menu Kasir</button>
+            <button onclick="openPanel('history')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="history" class="w-4 h-4 text-forest-800"></i>History</button>
+            <button onclick="openPanel('settlement')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="wallet" class="w-4 h-4 text-forest-800"></i>Settlement</button>
+            <button onclick="openPanel('report')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="bar-chart-3" class="w-4 h-4 text-forest-800"></i>Report</button>
+            <button onclick="showPage('tentang')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="info" class="w-4 h-4 text-forest-800"></i>Tentang</button>
+            <button onclick="showPage('lokasi')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="map-pin" class="w-4 h-4 text-forest-800"></i>Lokasi & Kontak</button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="beranda" class="pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Text Content -->
-                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coffee-100 border border-coffee-200 text-coffee-800 text-xs font-medium">
-                        <span class="w-2 h-2 rounded-full bg-forest-800 animate-pulse"></span>
-                        Buka Setiap Hari · 08.00 – 22.00 WIB
-                    </div>
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-coffee-950 leading-[1.15]">
-                        Seduhan Hangat di <span class="text-forest-800 italic">Sudut Ruko</span> yang Nyaman
-                    </h1>
-                    <p class="text-base sm:text-lg text-coffee-700 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                        Tempat singgah favorit untuk menikmati es kopi susu gula aren racikan khas, camilan hangat, Wi-Fi kencang, dan suasana tenang buat kerja maupun ngobrol santai.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-coffee-900 hover:bg-coffee-800 text-coffee-50 font-medium px-7 py-3.5 rounded-full shadow-md transition-all">
-                            <span>Lihat Menu</span>
-                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                        </a>
-                        <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Sudut%20Ruko%2C%20saya%20mau%20tanya%20atau%20pesan%20menu." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-coffee-100 text-forest-800 border border-forest-800/20 font-medium px-7 py-3.5 rounded-full shadow-sm transition-all">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Pesan via WhatsApp</span>
-                        </a>
-                    </div>
-                    <!-- Quick Highlights -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs sm:text-sm text-coffee-700">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="wifi" class="w-4 h-4 text-forest-800"></i>
-                            <span>Wi-Fi 100 Mbps</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="plug-zap" class="w-4 h-4 text-forest-800"></i>
-                            <span>Colokan Tiap Meja</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="snowflake" class="w-4 h-4 text-forest-800"></i>
-                            <span>Indoor AC & Outdoor</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hero Visual -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[5/4] bg-coffee-200">
-                        <img src="https://placehold.co/900x720/3d2619/f5efe6?text=Kopi+Sudut+Ruko+%E2%80%A2+Bar+%26+Suasana+Hangat"
-                             onerror="this.src='https://placehold.co/900x720/3d2619/f5efe6?text=Kopi+Sudut+Ruko'"
-                             alt="Suasana hangat interior Kopi Sudut Ruko"
-                             class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-coffee-950/60 via-transparent to-transparent"></div>
-                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
-                            <div>
-                                <p class="text-xs uppercase tracking-widest text-coffee-200">Signature House Blend</p>
-                                <p class="font-serif text-xl sm:text-2xl font-bold">Es Kopi Sudut Gula Aren</p>
-                            </div>
-                            <span class="bg-forest-800/90 backdrop-blur-sm text-coffee-50 text-sm font-semibold px-3.5 py-1.5 rounded-full">
-                                Rp 22.000
-                            </span>
-                        </div>
-                    </div>
-                    <!-- Decorative floating card -->
-                    <div class="hidden sm:flex items-center gap-3 bg-white rounded-2xl p-4 shadow-xl border border-coffee-100 absolute -bottom-6 -left-6 max-w-xs">
-                        <div class="w-11 h-11 rounded-xl bg-coffee-100 text-coffee-800 flex items-center justify-center shrink-0">
-                            <i data-lucide="star" class="w-5 h-5 fill-coffee-500 text-coffee-500"></i>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-coffee-950">4.9 / 5.0 Ulasan Pelanggan</p>
-                            <p class="text-xs text-coffee-600">"Ruko paling nyaman buat WFC!"</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Menu Kasir -->
+    <main id="page-menu" class="max-w-5xl mx-auto px-3 pt-20 pb-28">
+        <div class="flex gap-2 overflow-x-auto py-2 mb-2" id="filter-container">
+            <button data-category="Semua" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-forest-800 text-coffee-50 shadow-sm">Semua</button>
+            <button data-category="Kopi" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-coffee-100 text-coffee-800">Kopi</button>
+            <button data-category="Non-Kopi" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-coffee-100 text-coffee-800">Non-Kopi</button>
+            <button data-category="Camilan" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-coffee-100 text-coffee-800">Camilan</button>
         </div>
-    </section>
-
-    <!-- Menu Andalan Section -->
-    <section id="menu" class="py-16 sm:py-24 bg-white border-y border-coffee-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-                <span class="text-xs font-semibold uppercase tracking-widest text-forest-800">Menu Andalan</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-950 mt-2">Pilihan Favorit dari Bar Kami</h2>
-                <p class="text-coffee-700 mt-3 text-sm sm:text-base">Pilih minuman dan camilan favoritmu, lalu klik tombol tambah untuk langsung menyusun pesanan ke WhatsApp.</p>
-            </div>
-
-            <!-- Interactive Filter Tabs -->
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="filter-container">
-                <button data-category="Semua" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-forest-800 text-coffee-50 shadow-sm">Semua</button>
-                <button data-category="Kopi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee-100 text-coffee-800 hover:bg-coffee-200">Kopi</button>
-                <button data-category="Non-Kopi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee-100 text-coffee-800 hover:bg-coffee-200">Non-Kopi</button>
-                <button data-category="Camilan" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee-100 text-coffee-800 hover:bg-coffee-200">Camilan</button>
-            </div>
-
-            <!-- Menu Grid (Populated via JS) -->
-            <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards injected dynamically -->
-            </div>
-        </div>
-    </section>
+        <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </main>
 
     <!-- Tentang Kami / Suasana Ruko Section -->
-    <section id="tentang" class="py-16 sm:py-24 bg-coffee-50">
+    <section id="tentang" class="hidden pt-24 py-16 sm:py-24 bg-coffee-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <!-- Image Collage -->
                 <div class="lg:col-span-6 grid grid-cols-2 gap-4">
                     <div class="space-y-4">
                         <img src="https://placehold.co/500x600/1f3b2e/f5efe6?text=Area+Indoor+AC"
-                             onerror="this.src='https://placehold.co/500x600/1f3b2e/f5efe6?text=Indoor+AC'"
+                             onerror="this.onerror=null;this.src='https://placehold.co/500x600/1f3b2e/f5efe6?text=Indoor+AC'"
                              alt="Area Indoor AC Kopi Sudut Ruko"
                              class="w-full h-56 sm:h-72 object-cover rounded-3xl shadow-md border-2 border-white">
                         <div class="bg-forest-800 text-coffee-50 p-5 rounded-3xl shadow-md">
@@ -215,7 +119,7 @@
                             <p class="text-xs text-coffee-200 mt-1">Biji kopi Arabika & Robusta Nusantara segar.</p>
                         </div>
                         <img src="https://placehold.co/500x600/7b4f32/f5efe6?text=Teras+Outdoor+Ruko"
-                             onerror="this.src='https://placehold.co/500x600/7b4f32/f5efe6?text=Outdoor'"
+                             onerror="this.onerror=null;this.src='https://placehold.co/500x600/7b4f32/f5efe6?text=Outdoor'"
                              alt="Area Outdoor Kopi Sudut Ruko"
                              class="w-full h-56 sm:h-72 object-cover rounded-3xl shadow-md border-2 border-white">
                     </div>
@@ -235,33 +139,6 @@
                     <div class="grid sm:grid-cols-2 gap-4 pt-2">
                         <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
                             <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
-                                <i data-lucide="wifi" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-sm text-coffee-950">Wi-Fi Cepat & Stabil</h3>
-                                <p class="text-xs text-coffee-600 mt-0.5">Koneksi 100 Mbps lancar untuk video call & upload.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
-                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
-                                <i data-lucide="plug-zap" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-sm text-coffee-950">Colokan Listrik Lengkap</h3>
-                                <p class="text-xs text-coffee-600 mt-0.5">Stopkontak tersedia di hampir setiap sisi meja.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
-                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
-                                <i data-lucide="wind" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-sm text-coffee-950">Indoor AC & Outdoor</h3>
-                                <p class="text-xs text-coffee-600 mt-0.5">Ruang bebas asap rokok yang sejuk plus teras santai.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
-                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
                                 <i data-lucide="car" class="w-5 h-5"></i>
                             </div>
                             <div>
@@ -276,7 +153,7 @@
     </section>
 
     <!-- Lokasi, Jam Buka & Kontak Section -->
-    <section id="lokasi" class="py-16 sm:py-24 bg-forest-900 text-coffee-50">
+    <section id="lokasi" class="hidden pt-24 min-h-screen py-16 sm:py-24 bg-forest-900 text-coffee-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-6 space-y-6">
@@ -327,7 +204,7 @@
                     <div class="bg-forest-800 rounded-3xl p-3 border border-coffee-200/15 shadow-2xl">
                         <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-coffee-900">
                             <img src="https://placehold.co/800x500/24150d/e9dcc9?text=Peta+Lokasi+%E2%80%A2+Ruko+Melati+Blok+C+No.+12"
-                                 onerror="this.src='https://placehold.co/800x500/24150d/e9dcc9?text=Lokasi+Kopi+Sudut+Ruko'"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/24150d/e9dcc9?text=Lokasi+Kopi+Sudut+Ruko'"
                                  alt="Peta lokasi Kopi Sudut Ruko"
                                  class="w-full h-full object-cover opacity-90">
                             <div class="absolute inset-0 flex items-center justify-center">
@@ -342,17 +219,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="bg-coffee-950 text-coffee-300 py-8 border-t border-coffee-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-            <div class="flex items-center gap-2">
-                <i data-lucide="coffee" class="w-4 h-4 text-coffee-500"></i>
-                <span class="font-serif font-bold text-coffee-50">Kopi Sudut Ruko</span>
-            </div>
-            <p class="text-coffee-400 text-center">&copy; 2026 Kopi Sudut Ruko. Dibuat dengan penuh kehangatan.</p>
-        </div>
-    </footer>
 
     <!-- Cart Drawer / Modal -->
     <div id="cart-modal" class="fixed inset-0 z-50 hidden">
@@ -377,7 +243,7 @@
             </div>
 
             <!-- Customer Name & Notes + Checkout -->
-            <div class="border-t border-coffee-200 bg-white px-6 py-5 space-y-4">
+            <div class="border-t border-coffee-200 bg-white px-6 py-4 space-y-3 max-h-[60%] overflow-y-auto">
                 <div>
                     <label for="customer-name" class="block text-xs font-semibold text-coffee-800 mb-1.5">Nama Pemesan</label>
                     <input type="text" id="customer-name" placeholder="Contoh: Budi" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 bg-coffee-50/50">
@@ -390,16 +256,58 @@
                     <span class="text-sm font-medium text-coffee-700">Total Estimasi</span>
                     <span id="cart-total" class="font-serif font-bold text-xl text-coffee-950">Rp 0</span>
                 </div>
-                <button onclick="sendOrderToWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-900 text-coffee-50 font-semibold py-3.5 rounded-full shadow-md transition-all active:scale-95">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>Kirim Pesanan via WhatsApp</span>
+                <fieldset>
+                    <legend class="block text-xs font-semibold text-coffee-800 mb-1.5">Pembayaran</legend>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="pay" value="Tunai" class="peer sr-only" checked>
+                            <span class="flex flex-col items-center gap-1 rounded-2xl border-2 border-coffee-200 bg-coffee-50 text-coffee-800 py-3 transition-all peer-checked:border-forest-800 peer-checked:bg-forest-800 peer-checked:text-coffee-50 peer-checked:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-coffee-500">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+                                <span class="font-serif font-bold text-base leading-none">Tunai</span>
+                                <span class="text-[11px] opacity-80">Uang cash</span>
+                            </span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="pay" value="QRIS" class="peer sr-only">
+                            <span class="flex flex-col items-center gap-1 rounded-2xl border-2 border-coffee-200 bg-coffee-50 text-coffee-800 py-3 transition-all peer-checked:border-forest-800 peer-checked:bg-forest-800 peer-checked:text-coffee-50 peer-checked:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-coffee-500">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M21 21v-4M14 21h3"/></svg>
+                                <span class="font-serif font-bold text-base leading-none">QRIS</span>
+                                <span class="text-[11px] opacity-80">Scan kode</span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+                <button onclick="checkout()" class="w-full inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-900 text-coffee-50 font-semibold py-3.5 rounded-full shadow-md active:scale-95">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Print / Cetak</span>
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Tombol Keranjang (bawah) -->
+    <div id="cart-bar" class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-coffee-200 p-3">
+        <button onclick="openCart()" class="max-w-5xl mx-auto w-full flex items-center justify-between bg-forest-800 text-coffee-50 font-semibold px-5 py-3.5 rounded-full active:scale-95">
+            <span class="flex items-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Keranjang
+                <span id="cart-badge" class="hidden min-w-[22px] h-[22px] px-1 rounded-full bg-coffee-500 text-white text-xs flex items-center justify-center">0</span>
+            </span>
+            <span id="bar-total">Rp 0</span>
+        </button>
+    </div>
+
+    <!-- Panel History / Settlement / Report -->
+    <div id="panel" class="fixed inset-0 z-50 hidden bg-coffee-50 flex flex-col">
+        <div class="flex items-center justify-between px-4 h-16 border-b border-coffee-200 bg-white">
+            <h3 id="panel-title" class="font-serif font-bold text-xl"></h3>
+            <button onclick="closePanel()" class="p-2 rounded-full hover:bg-coffee-100" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="panel-body" class="flex-1 overflow-y-auto p-4 w-full max-w-2xl mx-auto space-y-3"></div>
+    </div>
+
+    <div id="print-area"></div>
+
     <!-- Custom Toast Notification (No alert!) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-coffee-950 text-coffee-50 text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2">
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] whitespace-nowrap pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-coffee-950 text-coffee-50 text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2">
         <i data-lucide="check-circle-2" class="w-4 h-4 text-coffee-400"></i>
         <span id="toast-message">Ditambahkan ke pesanan</span>
     </div>
@@ -507,31 +415,24 @@
                 ? menuItems
                 : menuItems.filter(item => item.category === activeCategory);
 
-            grid.innerHTML = filtered.map(item => `
-                <article class="group bg-coffee-50 rounded-3xl overflow-hidden border border-coffee-200/70 hover:border-coffee-300 shadow-sm hover:shadow-lg transition-all flex flex-col">
-                    <div class="relative aspect-[16/11] overflow-hidden bg-coffee-200">
-                        <img src="${item.img}"
-                             onerror="this.src='https://placehold.co/600x420/5c3a25/f5efe6?text=${encodeURIComponent(item.name)}'"
-                             alt="${item.name}"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        ${item.badge ? `<span class="absolute top-3 left-3 bg-forest-800/90 text-coffee-50 text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">${item.badge}</span>` : ''}
-                        <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-coffee-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">${item.category}</span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart.find(i => i.id === item.id)?.qty || 0;
+                return `
+                <article class="bg-white rounded-2xl overflow-hidden border ${qty ? 'border-forest-800 ring-1 ring-forest-800' : 'border-coffee-200'} shadow-sm flex flex-col">
+                    <img src="${item.img}" alt="${item.name}" class="w-full aspect-square object-cover bg-coffee-200">
+                    <div class="p-3 flex-1 flex flex-col justify-between gap-2">
                         <div>
-                            <h3 class="font-serif font-bold text-lg text-coffee-950">${item.name}</h3>
-                            <p class="text-xs sm:text-sm text-coffee-700 mt-1.5 leading-relaxed">${item.desc}</p>
+                            <h3 class="font-semibold text-sm leading-snug text-coffee-950">${item.name}</h3>
+                            <p class="font-bold text-sm text-forest-800 mt-1">${formatRupiah(item.price)}</p>
                         </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-coffee-200/60">
-                            <span class="font-bold text-base text-forest-800">${formatRupiah(item.price)}</span>
-                            <button onclick="addToCart(${item.id})" class="inline-flex items-center gap-1.5 bg-coffee-900 hover:bg-forest-800 text-coffee-50 text-xs font-semibold px-4 py-2 rounded-full transition-colors active:scale-95">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                <span>Tambah</span>
-                            </button>
+                        <div class="flex items-center justify-between bg-coffee-100 rounded-full p-1">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-9 h-9 rounded-full bg-white text-xl font-bold disabled:opacity-40" ${qty ? '' : 'disabled'} aria-label="Kurangi ${item.name}">−</button>
+                            <span class="text-sm font-bold">${qty}</span>
+                            <button onclick="addToCart(${item.id})" class="w-9 h-9 rounded-full bg-forest-800 text-coffee-50 text-xl font-bold" aria-label="Tambah ${item.name}">+</button>
                         </div>
                     </div>
-                </article>
-            `).join('');
+                </article>`;
+            }).join('');
 
             // Re-render icons inside dynamic content
             if (window.lucide) lucide.createIcons();
@@ -563,7 +464,6 @@
                 cart.push({ ...product, qty: 1 });
             }
             updateCartUI();
-            showToast(`${product.name} ditambahkan`);
         }
 
         // Ubah jumlah item di keranjang
@@ -623,31 +523,202 @@
             }
 
             document.getElementById('cart-total').textContent = formatRupiah(totalPrice);
+            document.getElementById('bar-total').textContent = formatRupiah(totalPrice);
+            renderMenu();
             if (window.lucide) lucide.createIcons();
         }
 
-        // Kirim Pesanan Otomatis ke WhatsApp
-        function sendOrderToWhatsApp() {
-            if (cart.length === 0) {
-                showToast('Pilih minimal 1 menu terlebih dahulu');
+        // ===== Penyimpanan transaksi (di perangkat ini) =====
+        const STORE_KEY = 'kopisudut-kasir-v1';
+        function loadData() {
+            const raw = localStorage.getItem(STORE_KEY);
+            return raw ? JSON.parse(raw) : { sales: [], settlements: [] };
+        }
+        function saveData(data) { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const pad = n => String(n).padStart(2, '0');
+        function dayKey(t) { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+        const fDate = t => new Date(t).toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+        const fTime = t => new Date(t).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+        const fShort = t => `${new Date(t).toLocaleDateString('id-ID')} ${fTime(t)}`;
+
+        function summarize(sales) {
+            const items = {}, methods = {};
+            let total = 0, qty = 0;
+            sales.forEach(s => {
+                total += s.total;
+                methods[s.method] = (methods[s.method] || 0) + s.total;
+                s.items.forEach(i => {
+                    items[i.name] = items[i.name] || { qty: 0, total: 0 };
+                    items[i.name].qty += i.qty;
+                    items[i.name].total += i.qty * i.price;
+                    qty += i.qty;
+                });
+            });
+            return { items, methods, total, qty };
+        }
+
+        // ===== Cetak =====
+        const row = (a, b, cls = '') => `<tr class="${cls}"><td>${a}</td><td>${b}</td></tr>`;
+        const table = rows => `<table>${rows}</table>`;
+        const head = title => `<h1>KOPI SUDUT RUKO</h1><p class="c">${title}</p><hr>`;
+        function printHTML(html) {
+            document.getElementById('print-area').innerHTML = html;
+            window.print();
+        }
+        function receiptHTML(s) {
+            return head('Komplek Ruko Melati Blok C No. 12') +
+                `<p>No: ${s.no}<br>${fShort(s.time)}${s.name ? '<br>Pemesan: ' + esc(s.name) : ''}</p><hr>` +
+                table(s.items.map(i => row(`${i.name}<br>${i.qty} x ${formatRupiah(i.price)}`, formatRupiah(i.qty * i.price))).join('')) +
+                '<hr>' + table(row('TOTAL', formatRupiah(s.total), 'b') + row('Bayar', s.method)) +
+                (s.note ? `<p>Catatan: ${esc(s.note)}</p>` : '') + '<hr><p class="c">Terima kasih!</p>';
+        }
+        function summaryHTML(title, sub, sales) {
+            const r = summarize(sales);
+            return head(title) + `<p>${sub}</p><hr><p class="b">Struk</p>` +
+                table(sales.map(s => row(`${s.no} ${fTime(s.time)} ${s.method}`, formatRupiah(s.total))).join('')) +
+                '<hr><p class="b">Item Terjual</p>' +
+                table(Object.entries(r.items).map(([n, v]) => row(`${n} x${v.qty}`, formatRupiah(v.total))).join('')) +
+                '<hr>' + table(Object.entries(r.methods).map(([m, v]) => row(m, formatRupiah(v))).join('') +
+                row('Jumlah struk', sales.length) + row('TOTAL', formatRupiah(r.total), 'b')) +
+                `<p class="c">Dicetak ${fShort(Date.now())}</p>`;
+        }
+
+        // ===== Checkout =====
+        function checkout() {
+            if (cart.length === 0) { showToast('Keranjang masih kosong'); return; }
+            const now = Date.now();
+            let sale;
+            try {
+                const data = loadData();
+                const n = data.sales.filter(s => dayKey(s.time) === dayKey(now)).length + 1;
+                sale = {
+                    id: now, time: now, no: `${dayKey(now).replace(/-/g, '')}-${String(n).padStart(3, '0')}`,
+                    items: cart.map(({ name, price, qty }) => ({ name, price, qty })),
+                    total: cart.reduce((t, i) => t + i.price * i.qty, 0),
+                    method: document.querySelector('input[name="pay"]:checked').value,
+                    name: document.getElementById('customer-name').value.trim(),
+                    note: document.getElementById('order-note').value.trim(),
+                    settlementId: null
+                };
+                data.sales.push(sale);
+                saveData(data);
+            } catch (e) {
+                showToast('Gagal menyimpan transaksi');
                 return;
             }
-            const name = document.getElementById('customer-name').value.trim() || 'Pelanggan';
-            const note = document.getElementById('order-note').value.trim();
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            cart = [];
+            document.getElementById('customer-name').value = '';
+            document.getElementById('order-note').value = '';
+            document.querySelector('input[name="pay"][value="Tunai"]').checked = true;
+            updateCartUI();
+            closeCart();
+            printHTML(receiptHTML(sale));
+        }
 
-            let message = `Halo Kopi Sudut Ruko, saya *${name}* ingin memesan:%0A%0A`;
-            cart.forEach(item => {
-                message += `• ${item.name} (${item.qty}x) — ${formatRupiah(item.price * item.qty)}%0A`;
-            });
-            message += `%0A*Total Estimasi:* ${formatRupiah(totalPrice)}`;
-            if (note) {
-                message += `%0A*Catatan:* ${encodeURIComponent(note)}`;
+        // ===== Panel =====
+        const card = html => `<div class="bg-white border border-coffee-200 rounded-2xl p-4">${html}</div>`;
+        const line = (a, b, cls = '') => `<div class="flex justify-between gap-3 text-sm py-0.5 ${cls}"><span>${a}</span><span class="shrink-0">${b}</span></div>`;
+        const action = (label, fn, main) => `<button onclick="${fn}" class="px-4 py-2 rounded-full text-sm font-semibold ${main ? 'bg-forest-800 text-coffee-50' : 'bg-coffee-100 text-coffee-900'}">${label}</button>`;
+        const empty = text => `<p class="text-center text-sm text-coffee-600 py-10">${text}</p>`;
+        const itemLines = items => Object.entries(items).map(([n, v]) => line(`${n} × ${v.qty}`, formatRupiah(v.total))).join('');
+        const byDay = sales => sales.reduce((g, s) => ((g[dayKey(s.time)] ||= []).push(s), g), {});
+        const newestDays = sales => Object.entries(byDay(sales)).sort((a, b) => b[0].localeCompare(a[0]));
+
+        function openPanel(type) {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            let data;
+            try { data = loadData(); } catch (e) { showToast('Data tidak bisa dibaca'); return; }
+            let html = '';
+
+            if (type === 'history') {
+                html = newestDays(data.sales).map(([, list]) => {
+                    const r = summarize(list);
+                    return card(`<p class="font-bold mb-2">${fDate(list[0].time)}</p>${itemLines(r.items)}${line(`${r.qty} item terjual`, formatRupiah(r.total), 'font-bold border-t border-coffee-200 mt-2 pt-2')}
+                        <details class="mt-2"><summary class="text-sm text-forest-800 font-semibold cursor-pointer">Lihat ${list.length} struk</summary>
+                        ${[...list].reverse().map(s => `<div class="flex items-center justify-between gap-2 py-2 border-b border-coffee-100 text-sm"><span>${s.no} · ${fTime(s.time)}<br>${formatRupiah(s.total)} · ${s.method}</span>${action('Cetak', `printSale(${s.id})`)}</div>`).join('')}
+                        </details>`);
+                }).join('') || empty('Belum ada makanan atau minuman terjual.');
             }
-            message += `%0A%0ATerima kasih!`;
 
-            const phoneNumber = '6285692782986'; // Ganti dengan nomor WhatsApp kedai Anda
-            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
+            if (type === 'settlement') {
+                const open = data.sales.filter(s => !s.settlementId);
+                const r = summarize(open);
+                html = card(`<p class="font-bold mb-2">Struk belum ditutup</p>` + (open.length
+                    ? open.map(s => line(`${s.no} · ${fShort(s.time)} · ${s.method}`, formatRupiah(s.total))).join('') +
+                      `<div class="border-t border-coffee-200 mt-2 pt-2">${Object.entries(r.methods).map(([m, v]) => line(m, formatRupiah(v))).join('')}${line(`Total ${open.length} struk`, formatRupiah(r.total), 'font-bold text-base')}</div>
+                      <div class="flex flex-wrap gap-2 mt-3">${action('Tutup Kasir & Print', 'closeRegister()', true)}${action('Print saja', 'printOpen()')}</div>`
+                    : empty('Belum ada struk baru.')));
+                html += '<p class="font-bold pt-2">Riwayat Tutup Kasir</p>';
+                html += [...data.settlements].reverse().map(x => {
+                    const list = data.sales.filter(s => s.settlementId === x.id);
+                    return card(line(`${fDate(x.time)}, ${fTime(x.time)}<br>${list.length} struk`, formatRupiah(summarize(list).total), 'font-semibold') + `<div class="mt-2">${action('Print', `printSettlement(${x.id})`)}</div>`);
+                }).join('') || empty('Belum pernah tutup kasir.');
+            }
+
+            if (type === 'report') {
+                const days = newestDays(data.sales);
+                html = days.length ? `<div>${action('Print Semua Hari', 'printAllDays()', true)}</div>` : empty('Belum ada data laporan.');
+                html += days.map(([key, list]) => {
+                    const r = summarize(list);
+                    return card(`<p class="font-bold mb-2">${fDate(list[0].time)}</p>
+                        ${line('Jumlah struk', list.length)}${line('Item terjual', r.qty)}
+                        ${Object.entries(r.methods).map(([m, v]) => line(m, formatRupiah(v))).join('')}
+                        ${line('Total', formatRupiah(r.total), 'font-bold')}
+                        <div class="mt-3">${action('Print Laporan', `printDay('${key}')`, true)}</div>`);
+                }).join('');
+            }
+
+            document.getElementById('panel-title').textContent = { history: 'History', settlement: 'Settlement', report: 'Report' }[type];
+            document.getElementById('panel-body').innerHTML = html;
+            document.getElementById('panel').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closePanel() {
+            document.getElementById('panel').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function printSale(id) { printHTML(receiptHTML(loadData().sales.find(s => s.id === id))); }
+        function printDay(key) {
+            const list = byDay(loadData().sales)[key];
+            printHTML(summaryHTML('LAPORAN HARIAN', fDate(list[0].time), list));
+        }
+        function printAllDays() {
+            const days = newestDays(loadData().sales);
+            const rows = days.map(([, l]) => row(`${fDate(l[0].time)}<br>${l.length} struk`, formatRupiah(summarize(l).total))).join('');
+            printHTML(head('REKAP LAPORAN') + table(rows) + '<hr>' + table(row('TOTAL', formatRupiah(summarize(loadData().sales).total), 'b')));
+        }
+        function printOpen() {
+            printHTML(summaryHTML('REKAP SEMENTARA', fDate(Date.now()), loadData().sales.filter(s => !s.settlementId)));
+        }
+        function printSettlement(id) {
+            const data = loadData();
+            const x = data.settlements.find(s => s.id === id);
+            printHTML(summaryHTML('SETTLEMENT / TUTUP KASIR', `${fDate(x.time)}, ${fTime(x.time)}`, data.sales.filter(s => s.settlementId === id)));
+        }
+        function closeRegister() {
+            if (!confirm('Tutup kasir sekarang? Struk yang belum ditutup akan dikunci ke settlement ini.')) return;
+            const id = Date.now();
+            try {
+                const data = loadData();
+                data.sales.forEach(s => { if (!s.settlementId) s.settlementId = id; });
+                data.settlements.push({ id, time: id });
+                saveData(data);
+            } catch (e) { showToast('Gagal tutup kasir'); return; }
+            openPanel('settlement');
+            printSettlement(id);
+        }
+
+        // Pindah halaman
+        function showPage(page) {
+            ['tentang', 'lokasi'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== page));
+            document.getElementById('page-menu').classList.toggle('hidden', page !== 'menu');
+            document.getElementById('cart-bar').classList.toggle('hidden', page !== 'menu');
+            document.getElementById('mobile-menu').classList.add('hidden');
+            closePanel();
+            window.scrollTo(0, 0);
         }
 
         // Kontrol Modal Keranjang
