@@ -45,14 +45,16 @@
     </script>
     <style>
         #print-area { display: none; }
+        #print-area p, #print-area h1 { margin: 0; }
         @media print {
-            @page { margin: 4mm; }
-            body { background: #fff !important; }
+                        body { background: #fff !important; }
             body > *:not(#print-area) { display: none !important; }
-            #print-area { display: block; max-width: 72mm; margin: 0 auto; color: #000; font: 12px/1.4 monospace; }
-            #print-area h1 { font-size: 15px; font-weight: bold; text-align: center; }
+            html, body { margin: 0 !important; padding: 0 !important; }
+            #print-area { display: block; width: 48mm; margin: 0 auto; padding: 2mm 0; color: #000; font: 11px/1.3 monospace; }
+            #print-area p { margin: 0; }
+            #print-area h1 { margin: 0; font-size: 13px; font-weight: bold; text-align: center; }
             #print-area p.c { text-align: center; }
-            #print-area hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+            #print-area hr { border: 0; border-top: 1px dashed #000; margin: 3px 0; }
             #print-area table { width: 100%; border-collapse: collapse; }
             #print-area td { vertical-align: top; }
             #print-area td:last-child { text-align: right; white-space: nowrap; padding-left: 6px; }
@@ -564,15 +566,24 @@
         const table = rows => `<table>${rows}</table>`;
         const head = title => `<h1>KOPI SUDUT RUKO</h1><p class="c">${title}</p><hr>`;
         function printHTML(html) {
-            document.getElementById('print-area').innerHTML = html;
+            const area = document.getElementById('print-area');
+            area.innerHTML = html;
+            // Ukur tinggi isi agar kertas hanya sepanjang struk (lebar 58mm)
+            area.style.cssText = 'display:block;position:absolute;left:-9999px;width:48mm;font:11px/1.3 monospace';
+            const height = Math.ceil(area.scrollHeight * 25.4 / 96) + 12;
+            area.style.cssText = '';
+            let page = document.getElementById('page-size');
+            if (!page) { page = document.createElement('style'); page.id = 'page-size'; document.head.appendChild(page); }
+            page.textContent = `@page { size: 58mm ${height}mm; margin: 0; }`;
             window.print();
         }
         function receiptHTML(s) {
-            return head('Komplek Ruko Melati Blok C No. 12') +
-                `<p>No: ${s.no}<br>${fShort(s.time)}${s.name ? '<br>Pemesan: ' + esc(s.name) : ''}</p><hr>` +
-                table(s.items.map(i => row(`${i.name}<br>${i.qty} x ${formatRupiah(i.price)}`, formatRupiah(i.qty * i.price))).join('')) +
+            return head(fShort(s.time)) +
+                table(s.items.map(i => row(`${i.qty}x ${i.name}`, (i.qty * i.price).toLocaleString('id-ID'))).join('')) +
                 '<hr>' + table(row('TOTAL', formatRupiah(s.total), 'b') + row('Bayar', s.method)) +
-                (s.note ? `<p>Catatan: ${esc(s.note)}</p>` : '') + '<hr><p class="c">Terima kasih!</p>';
+                (s.name ? `<p>Pemesan: ${esc(s.name)}</p>` : '') +
+                (s.note ? `<p>Catatan: ${esc(s.note)}</p>` : '') +
+                `<hr><p class="c">${s.no}<br>Terima kasih!</p>`;
         }
         function summaryHTML(title, sub, sales) {
             const r = summarize(sales);
