@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Sudut Ruko — Ngopi Hangat & Nyaman di Sudut Kota</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        coffee: {
+                            50: '#fbf8f4',
+                            100: '#f5efe6',
+                            200: '#e9dcc9',
+                            300: '#d8c2a3',
+                            400: '#c39f76',
+                            500: '#b18151',
+                            600: '#98663d',
+                            700: '#7b4f32',
+                            800: '#5c3a25',
+                            900: '#3d2619',
+                            950: '#24150d',
+                        },
+                        forest: {
+                            800: '#1f3b2e',
+                            900: '#162b21',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-coffee-50 text-coffee-950 font-sans antialiased selection:bg-forest-800 selection:text-coffee-50">
+
+    <!-- Navbar / Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-50/90 backdrop-blur-md border-b border-coffee-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-50 flex items-center justify-center shadow-sm group-hover:bg-coffee-800 transition-colors">
+                        <i data-lucide="coffee" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-lg sm:text-xl leading-none text-coffee-900">Kopi Sudut Ruko</span>
+                        <span class="text-[11px] uppercase tracking-widest text-coffee-600 mt-0.5">Espresso & Ruang WFC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-coffee-800">
+                    <a href="#beranda" class="hover:text-forest-800 transition-colors">Beranda</a>
+                    <a href="#menu" class="hover:text-forest-800 transition-colors">Menu</a>
+                    <a href="#tentang" class="hover:text-forest-800 transition-colors">Tentang</a>
+                    <a href="#lokasi" class="hover:text-forest-800 transition-colors">Lokasi & Kontak</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-forest-800 hover:bg-forest-900 text-coffee-50 text-sm font-medium px-4 py-2.5 rounded-full shadow-sm transition-all active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Pesan</span>
+                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-coffee-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-coffee-900 hover:bg-coffee-100 transition-colors" aria-label="Buka Menu Navigasi">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-coffee-50 border-t border-coffee-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Beranda</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Menu Andalan</a>
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Tentang & Suasana Ruko</a>
+            <a href="#lokasi" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-coffee-900 hover:bg-coffee-100">Lokasi & Kontak</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coffee-100 border border-coffee-200 text-coffee-800 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-forest-800 animate-pulse"></span>
+                        Buka Setiap Hari · 08.00 – 22.00 WIB
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-coffee-950 leading-[1.15]">
+                        Seduhan Hangat di <span class="text-forest-800 italic">Sudut Ruko</span> yang Nyaman
+                    </h1>
+                    <p class="text-base sm:text-lg text-coffee-700 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Tempat singgah favorit untuk menikmati es kopi susu gula aren racikan khas, camilan hangat, Wi-Fi kencang, dan suasana tenang buat kerja maupun ngobrol santai.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-coffee-900 hover:bg-coffee-800 text-coffee-50 font-medium px-7 py-3.5 rounded-full shadow-md transition-all">
+                            <span>Lihat Menu</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Sudut%20Ruko%2C%20saya%20mau%20tanya%20atau%20pesan%20menu." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-coffee-100 text-forest-800 border border-forest-800/20 font-medium px-7 py-3.5 rounded-full shadow-sm transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Pesan via WhatsApp</span>
+                        </a>
+                    </div>
+                    <!-- Quick Highlights -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs sm:text-sm text-coffee-700">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="wifi" class="w-4 h-4 text-forest-800"></i>
+                            <span>Wi-Fi 100 Mbps</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="plug-zap" class="w-4 h-4 text-forest-800"></i>
+                            <span>Colokan Tiap Meja</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="snowflake" class="w-4 h-4 text-forest-800"></i>
+                            <span>Indoor AC & Outdoor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[5/4] bg-coffee-200">
+                        <img src="https://placehold.co/900x720/3d2619/f5efe6?text=Kopi+Sudut+Ruko+%E2%80%A2+Bar+%26+Suasana+Hangat"
+                             onerror="this.src='https://placehold.co/900x720/3d2619/f5efe6?text=Kopi+Sudut+Ruko'"
+                             alt="Suasana hangat interior Kopi Sudut Ruko"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-coffee-950/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-coffee-200">Signature House Blend</p>
+                                <p class="font-serif text-xl sm:text-2xl font-bold">Es Kopi Sudut Gula Aren</p>
+                            </div>
+                            <span class="bg-forest-800/90 backdrop-blur-sm text-coffee-50 text-sm font-semibold px-3.5 py-1.5 rounded-full">
+                                Rp 22.000
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Decorative floating card -->
+                    <div class="hidden sm:flex items-center gap-3 bg-white rounded-2xl p-4 shadow-xl border border-coffee-100 absolute -bottom-6 -left-6 max-w-xs">
+                        <div class="w-11 h-11 rounded-xl bg-coffee-100 text-coffee-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="star" class="w-5 h-5 fill-coffee-500 text-coffee-500"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-coffee-950">4.9 / 5.0 Ulasan Pelanggan</p>
+                            <p class="text-xs text-coffee-600">"Ruko paling nyaman buat WFC!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Andalan Section -->
+    <section id="menu" class="py-16 sm:py-24 bg-white border-y border-coffee-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-forest-800">Menu Andalan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-950 mt-2">Pilihan Favorit dari Bar Kami</h2>
+                <p class="text-coffee-700 mt-3 text-sm sm:text-base">Pilih minuman dan camilan favoritmu, lalu klik tombol tambah untuk langsung menyusun pesanan ke WhatsApp.</p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="filter-container">
+                <button data-category="Semua" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-forest-800 text-coffee-50 shadow-sm">Semua</button>
+                <button data-category="Kopi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee-100 text-coffee-800 hover:bg-coffee-200">Kopi</button>
+                <button data-category="Non-Kopi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee-100 text-coffee-800 hover:bg-coffee-200">Non-Kopi</button>
+                <button data-category="Camilan" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee-100 text-coffee-800 hover:bg-coffee-200">Camilan</button>
+            </div>
+
+            <!-- Menu Grid (Populated via JS) -->
+            <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami / Suasana Ruko Section -->
+    <section id="tentang" class="py-16 sm:py-24 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Image Collage -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://placehold.co/500x600/1f3b2e/f5efe6?text=Area+Indoor+AC"
+                             onerror="this.src='https://placehold.co/500x600/1f3b2e/f5efe6?text=Indoor+AC'"
+                             alt="Area Indoor AC Kopi Sudut Ruko"
+                             class="w-full h-56 sm:h-72 object-cover rounded-3xl shadow-md border-2 border-white">
+                        <div class="bg-forest-800 text-coffee-50 p-5 rounded-3xl shadow-md">
+                            <p class="font-serif text-3xl font-bold">2 Lantai</p>
+                            <p class="text-xs text-coffee-200 mt-1">Area tenang di lantai atas khusus fokus & WFC.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-6 sm:pt-10">
+                        <div class="bg-coffee-800 text-coffee-50 p-5 rounded-3xl shadow-md">
+                            <p class="font-serif text-3xl font-bold">100%</p>
+                            <p class="text-xs text-coffee-200 mt-1">Biji kopi Arabika & Robusta Nusantara segar.</p>
+                        </div>
+                        <img src="https://placehold.co/500x600/7b4f32/f5efe6?text=Teras+Outdoor+Ruko"
+                             onerror="this.src='https://placehold.co/500x600/7b4f32/f5efe6?text=Outdoor'"
+                             alt="Area Outdoor Kopi Sudut Ruko"
+                             class="w-full h-56 sm:h-72 object-cover rounded-3xl shadow-md border-2 border-white">
+                    </div>
+                </div>
+
+                <!-- Story & Facilities -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-forest-800">Tentang Kami & Suasana Ruko</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-950 leading-tight">
+                        Lebih dari Sekadar Kedai Kopi di Deretan Ruko
+                    </h2>
+                    <p class="text-coffee-700 leading-relaxed text-sm sm:text-base">
+                        Berawal dari keinginan menghadirkan ruang singgah yang akrab di lingkungan sendiri, <strong>Kopi Sudut Ruko</strong> memadukan desain kayu hangat, pencahayaan lembut, dan fasilitas kerja lengkap agar siapa pun betah berlama-lama—baik untuk menyelesaikan tugas, rapat santai, atau sekadar melepas penat sore hari.
+                    </p>
+
+                    <!-- Facilities Grid -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="wifi" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-coffee-950">Wi-Fi Cepat & Stabil</h3>
+                                <p class="text-xs text-coffee-600 mt-0.5">Koneksi 100 Mbps lancar untuk video call & upload.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="plug-zap" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-coffee-950">Colokan Listrik Lengkap</h3>
+                                <p class="text-xs text-coffee-600 mt-0.5">Stopkontak tersedia di hampir setiap sisi meja.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="wind" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-coffee-950">Indoor AC & Outdoor</h3>
+                                <p class="text-xs text-coffee-600 mt-0.5">Ruang bebas asap rokok yang sejuk plus teras santai.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="car" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-coffee-950">Parkir Ruko Luas</h3>
+                                <p class="text-xs text-coffee-600 mt-0.5">Akses mudah untuk motor dan mobil langsung di depan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi, Jam Buka & Kontak Section -->
+    <section id="lokasi" class="py-16 sm:py-24 bg-forest-900 text-coffee-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-coffee-300">Lokasi & Kontak</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                        Mampir ke Ruko Kami Hari Ini
+                    </h2>
+                    <p class="text-coffee-200 text-sm sm:text-base leading-relaxed">
+                        Posisi kami sangat mudah ditemukan di deretan ruko sudut jalan utama. Cocok untuk tempat janjian sebelum atau sesudah beraktivitas.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-white">Alamat Ruko</h3>
+                                <p class="text-sm text-coffee-200 mt-0.5">Komplek Ruko Melati Blok C No. 12, Jl. Sudirman Raya, Jakarta Pusat 10610</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm text-white">Jam Operasional</h3>
+                                <p class="text-sm text-coffee-200 mt-0.5">Senin – Jumat: 08.00 – 22.00 WIB</p>
+                                <p class="text-sm text-coffee-200">Sabtu – Minggu: 08.00 – 23.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                        <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Sudut%20Ruko%2C%20saya%20mau%20reservasi%20meja." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-coffee-500 hover:bg-coffee-400 text-coffee-950 font-semibold px-6 py-3 rounded-full transition-all shadow-md">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Chat WhatsApp</span>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-800/80 border border-coffee-300/30 text-coffee-50 font-medium px-6 py-3 rounded-full transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            <span>@kopisudutruko</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-forest-800 rounded-3xl p-3 border border-coffee-200/15 shadow-2xl">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-coffee-900">
+                            <img src="https://placehold.co/800x500/24150d/e9dcc9?text=Peta+Lokasi+%E2%80%A2+Ruko+Melati+Blok+C+No.+12"
+                                 onerror="this.src='https://placehold.co/800x500/24150d/e9dcc9?text=Lokasi+Kopi+Sudut+Ruko'"
+                                 alt="Peta lokasi Kopi Sudut Ruko"
+                                 class="w-full h-full object-cover opacity-90">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <a href="https://maps.google.com/?q=Jakarta+Pusat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-coffee-950 font-semibold text-sm px-5 py-2.5 rounded-full shadow-xl hover:bg-coffee-100 transition-colors">
+                                    <i data-lucide="navigation" class="w-4 h-4 text-forest-800"></i>
+                                    <span>Buka di Google Maps</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-coffee-950 text-coffee-300 py-8 border-t border-coffee-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <i data-lucide="coffee" class="w-4 h-4 text-coffee-500"></i>
+                <span class="font-serif font-bold text-coffee-50">Kopi Sudut Ruko</span>
+            </div>
+            <p class="text-coffee-400 text-center">&copy; 2026 Kopi Sudut Ruko. Dibuat dengan penuh kehangatan.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer / Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeCart()" class="absolute inset-0 bg-coffee-950/60 backdrop-blur-sm transition-opacity"></div>
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-coffee-50 shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-5 border-b border-coffee-200 bg-white">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-forest-800"></i>
+                    <h3 class="font-serif font-bold text-xl text-coffee-950">Pesanan Kamu</h3>
+                </div>
+                <button onclick="closeCart()" class="p-2 rounded-full text-coffee-600 hover:bg-coffee-100 transition-colors" aria-label="Tutup Keranjang">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Customer Name & Notes + Checkout -->
+            <div class="border-t border-coffee-200 bg-white px-6 py-5 space-y-4">
+                <div>
+                    <label for="customer-name" class="block text-xs font-semibold text-coffee-800 mb-1.5">Nama Pemesan</label>
+                    <input type="text" id="customer-name" placeholder="Contoh: Budi" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 bg-coffee-50/50">
+                </div>
+                <div>
+                    <label for="order-note" class="block text-xs font-semibold text-coffee-800 mb-1.5">Catatan (Opsional)</label>
+                    <input type="text" id="order-note" placeholder="Contoh: Less sugar, ambil jam 14.00" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 bg-coffee-50/50">
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                    <span class="text-sm font-medium text-coffee-700">Total Estimasi</span>
+                    <span id="cart-total" class="font-serif font-bold text-xl text-coffee-950">Rp 0</span>
+                </div>
+                <button onclick="sendOrderToWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-900 text-coffee-50 font-semibold py-3.5 rounded-full shadow-md transition-all active:scale-95">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Kirim Pesanan via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert!) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-coffee-950 text-coffee-50 text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-coffee-400"></i>
+        <span id="toast-message">Ditambahkan ke pesanan</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data Menu Kopi Sudut Ruko
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Es Kopi Sudut Aren',
+                category: 'Kopi',
+                price: 22000,
+                desc: 'Espresso house blend dengan susu segar creamy dan gula aren organik pilihan.',
+                img: 'https://placehold.co/600x420/5c3a25/f5efe6?text=Es+Kopi+Aren',
+                badge: 'Terlaris'
+            },
+            {
+                id: 2,
+                name: 'Caffè Latte Hangat',
+                category: 'Kopi',
+                price: 26000,
+                desc: 'Paduan seimbang single-shot espresso dan microfoam susu yang lembut.',
+                img: 'https://placehold.co/600x420/7b4f32/f5efe6?text=Caffe+Latte',
+                badge: ''
+            },
+            {
+                id: 3,
+                name: 'Iced Americano',
+                category: 'Kopi',
+                price: 20000,
+                desc: 'Espresso double-shot segar dengan aroma cokelat hitam dan sedikit citrus.',
+                img: 'https://placehold.co/600x420/3d2619/f5efe6?text=Iced+Americano',
+                badge: ''
+            },
+            {
+                id: 4,
+                name: 'Matcha Latte Ceremonial',
+                category: 'Non-Kopi',
+                price: 28000,
+                desc: 'Bubuk matcha Jepang premium yang manisnya pas dan menenangkan.',
+                img: 'https://placehold.co/600x420/1f3b2e/f5efe6?text=Matcha+Latte',
+                badge: 'Favorit'
+            },
+            {
+                id: 5,
+                name: 'Cokelat Klasik Ruko',
+                category: 'Non-Kopi',
+                price: 25000,
+                desc: 'Cokelat pekat hangat atau dingin dengan sentuhan rasa karamel lembut.',
+                img: 'https://placehold.co/600x420/4a2e1d/f5efe6?text=Cokelat+Klasik',
+                badge: ''
+            },
+            {
+                id: 6,
+                name: 'Croissant Butter Hangat',
+                category: 'Camilan',
+                price: 24000,
+                desc: 'Pastry renyah berlapis dengan aroma mentega harum, cocok teman ngopi.',
+                img: 'https://placehold.co/600x420/b18151/24150d?text=Croissant+Butter',
+                badge: ''
+            },
+            {
+                id: 7,
+                name: 'Kentang Goreng Rempah',
+                category: 'Camilan',
+                price: 22000,
+                desc: 'Kentang goreng garing berbumbu rempah khas disajikan dengan saus mayo.',
+                img: 'https://placehold.co/600x420/98663d/f5efe6?text=Kentang+Rempah',
+                badge: 'Pas Bareng'
+            },
+            {
+                id: 8,
+                name: 'Pisang Goreng Gula Aren',
+                category: 'Camilan',
+                price: 20000,
+                desc: 'Pisang kepok krispi dengan taburan gula aren bubuk dan parutan keju.',
+                img: 'https://placehold.co/600x420/7b4f32/f5efe6?text=Pisang+Aren',
+                badge: 'Terlaris'
+            },
+            {
+                id: 9,
+                name: 'Lychee Iced Tea',
+                category: 'Non-Kopi',
+                price: 23000,
+                desc: 'Teh hitam seduhan segar dengan sirup leci dan buah leci utuh yang manis.',
+                img: 'https://placehold.co/600x420/162b21/f5efe6?text=Lychee+Iced+Tea',
+                badge: ''
+            }
+        ];
+
+        // State Keranjang Belanja
+        let cart = [];
+        let activeCategory = 'Semua';
+
+        // Format Angka ke Rupiah
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        // Render Grid Menu berdasarkan kategori aktif
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = activeCategory === 'Semua'
+                ? menuItems
+                : menuItems.filter(item => item.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="group bg-coffee-50 rounded-3xl overflow-hidden border border-coffee-200/70 hover:border-coffee-300 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="relative aspect-[16/11] overflow-hidden bg-coffee-200">
+                        <img src="${item.img}"
+                             onerror="this.src='https://placehold.co/600x420/5c3a25/f5efe6?text=${encodeURIComponent(item.name)}'"
+                             alt="${item.name}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        ${item.badge ? `<span class="absolute top-3 left-3 bg-forest-800/90 text-coffee-50 text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">${item.badge}</span>` : ''}
+                        <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-coffee-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">${item.category}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif font-bold text-lg text-coffee-950">${item.name}</h3>
+                            <p class="text-xs sm:text-sm text-coffee-700 mt-1.5 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-coffee-200/60">
+                            <span class="font-bold text-base text-forest-800">${formatRupiah(item.price)}</span>
+                            <button onclick="addToCart(${item.id})" class="inline-flex items-center gap-1.5 bg-coffee-900 hover:bg-forest-800 text-coffee-50 text-xs font-semibold px-4 py-2 rounded-full transition-colors active:scale-95">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Tambah</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            // Re-render icons inside dynamic content
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Event Filter Kategori
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.getAttribute('data-category');
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-forest-800', 'text-coffee-50', 'shadow-sm');
+                    b.classList.add('bg-coffee-100', 'text-coffee-800');
+                });
+                btn.classList.remove('bg-coffee-100', 'text-coffee-800');
+                btn.classList.add('bg-forest-800', 'text-coffee-50', 'shadow-sm');
+                renderMenu();
+            });
+        });
+
+        // Tambah item ke keranjang
+        function addToCart(itemId) {
+            const product = menuItems.find(i => i.id === itemId);
+            if (!product) return;
+
+            const existing = cart.find(i => i.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} ditambahkan`);
+        }
+
+        // Ubah jumlah item di keranjang
+        function changeQty(itemId, delta) {
+            const index = cart.findIndex(i => i.id === itemId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Update Tampilan Badge & Isi Drawer Keranjang
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            if (totalQty > 0) {
+                badge.textContent = totalQty;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-coffee-600">
+                        <div class="w-16 h-16 rounded-full bg-coffee-100 flex items-center justify-center mb-4">
+                            <i data-lucide="coffee" class="w-7 h-7 text-coffee-400"></i>
+                        </div>
+                        <p class="font-semibold text-coffee-900">Keranjang masih kosong</p>
+                        <p class="text-xs mt-1 max-w-xs">Pilih menu kopi, non-kopi, atau camilan dari daftar menu untuk mulai memesan.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-coffee-200/70 shadow-sm">
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-semibold text-sm text-coffee-950 truncate">${item.name}</h4>
+                            <p class="text-xs text-forest-800 font-medium mt-0.5">${formatRupiah(item.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-coffee-100 hover:bg-coffee-200 text-coffee-900 flex items-center justify-center transition-colors" aria-label="Kurangi">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-forest-800 hover:bg-forest-900 text-coffee-50 flex items-center justify-center transition-colors" aria-label="Tambah">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cart-total').textContent = formatRupiah(totalPrice);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Kirim Pesanan Otomatis ke WhatsApp
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Pilih minimal 1 menu terlebih dahulu');
+                return;
+            }
+            const name = document.getElementById('customer-name').value.trim() || 'Pelanggan';
+            const note = document.getElementById('order-note').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `Halo Kopi Sudut Ruko, saya *${name}* ingin memesan:%0A%0A`;
+            cart.forEach(item => {
+                message += `• ${item.name} (${item.qty}x) — ${formatRupiah(item.price * item.qty)}%0A`;
+            });
+            message += `%0A*Total Estimasi:* ${formatRupiah(totalPrice)}`;
+            if (note) {
+                message += `%0A*Catatan:* ${encodeURIComponent(note)}`;
+            }
+            message += `%0A%0ATerima kasih!`;
+
+            const phoneNumber = '6281234567890'; // Ganti dengan nomor WhatsApp kedai Anda
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Kontrol Modal Keranjang
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Kontrol Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2200);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
