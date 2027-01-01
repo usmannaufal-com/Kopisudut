@@ -69,6 +69,24 @@
             #splash .logo, #splash .name, #splash .sub, #splash .bar::after { animation: none; }
             #shine { display: none; }
         }
+        /* Animasi tombol garis tiga dan daftar menunya */
+        #burger { transition: transform .2s ease; }
+        #burger:active { transform: scale(.85); }
+        #burger path { transform-origin: 12px 12px; transition: transform .3s ease, opacity .2s ease; }
+        #burger.open .l1 { transform: rotate(45deg) translate(0, 6px) ; }
+        #burger.open .l2 { opacity: 0; transform: scaleX(0); }
+        #burger.open .l3 { transform: rotate(-45deg) translate(0, -6px); }
+        #mobile-menu:not(.hidden) { transform-origin: top left; animation: drop .25s ease both; }
+        @keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.9); } }
+
+        /* Animasi kotak menu muncul bergantian */
+        #menu-grid.animate > article { animation: card-in .45s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--i) * 70ms + var(--wait, 0ms)); }
+        @keyframes card-in { from { opacity: 0; transform: translateY(24px) scale(.92); } }
+        @media (prefers-reduced-motion: reduce) {
+            #menu-grid.animate > article, #mobile-menu:not(.hidden) { animation: none; }
+            #burger path { transition: none; }
+        }
+
         #print-area { display: none; }
         #print-area p, #print-area h1 { margin: 0; }
         @media print {
@@ -103,6 +121,10 @@
     <!-- Header Kasir -->
     <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-50/95 backdrop-blur-md border-b border-coffee-200">
         <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-16">
+            <div class="flex items-center gap-2">
+            <button id="burger" onclick="toggleMobileMenu()" class="p-2 -ml-2 rounded-xl text-coffee-900 hover:bg-coffee-100" aria-label="Buka Menu" aria-expanded="false">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
+            </button>
             <button onclick="showPage('menu')" class="flex items-center gap-3 text-left">
                 <span class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-50 flex items-center justify-center"><i data-lucide="coffee" class="w-5 h-5"></i></span>
                 <span class="flex flex-col">
@@ -110,11 +132,9 @@
                     <span class="text-[11px] uppercase tracking-widest text-coffee-600 mt-0.5">Kasir</span>
                 </span>
             </button>
-            <button onclick="toggleMobileMenu()" class="p-2 rounded-xl text-coffee-900 hover:bg-coffee-100" aria-label="Buka Menu">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
+            </div>
         </div>
-        <div id="mobile-menu" class="hidden absolute right-2 top-16 w-60 bg-white border border-coffee-200 rounded-2xl p-2 shadow-xl">
+        <div id="mobile-menu" class="hidden absolute left-2 top-16 w-60 bg-white border border-coffee-200 rounded-2xl p-2 shadow-xl">
             <button onclick="showPage('menu')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="layout-grid" class="w-4 h-4 text-forest-800"></i>Menu Kasir</button>
             <button onclick="openPanel('history')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="history" class="w-4 h-4 text-forest-800"></i>History</button>
             <button onclick="openPanel('settlement')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="wallet" class="w-4 h-4 text-forest-800"></i>Settlement</button>
@@ -454,10 +474,10 @@
                 ? menuItems
                 : menuItems.filter(item => item.category === activeCategory);
 
-            grid.innerHTML = filtered.map(item => {
+            grid.innerHTML = filtered.map((item, i) => {
                 const qty = cart.find(i => i.id === item.id)?.qty || 0;
                 return `
-                <article class="bg-white rounded-2xl overflow-hidden border ${qty ? 'border-forest-800 ring-1 ring-forest-800' : 'border-coffee-200'} shadow-sm flex flex-col">
+                <article style="--i:${i}" class="bg-white rounded-2xl overflow-hidden border ${qty ? 'border-forest-800 ring-1 ring-forest-800' : 'border-coffee-200'} shadow-sm flex flex-col">
                     <img src="${item.img}" alt="${item.name}" class="w-full aspect-square object-cover bg-coffee-200">
                     <div class="p-3 flex-1 flex flex-col justify-between gap-2">
                         <div>
@@ -477,6 +497,18 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        // Putar animasi kotak menu (tidak ikut terulang saat tambah/kurang pesanan)
+        let animTimer;
+        function animateMenu(wait = 0) {
+            const grid = document.getElementById('menu-grid');
+            clearTimeout(animTimer);
+            grid.classList.remove('animate');
+            void grid.offsetWidth; // paksa animasi mulai dari awal
+            grid.style.setProperty('--wait', wait + 'ms');
+            grid.classList.add('animate');
+            animTimer = setTimeout(() => grid.classList.remove('animate'), wait + grid.children.length * 70 + 500);
+        }
+
         // Event Filter Kategori
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -488,6 +520,7 @@
                 btn.classList.remove('bg-coffee-100', 'text-coffee-800');
                 btn.classList.add('bg-forest-800', 'text-coffee-50', 'shadow-sm');
                 renderMenu();
+                animateMenu();
             });
         });
 
@@ -828,7 +861,7 @@
         const newestDays = sales => Object.entries(byDay(sales)).sort((a, b) => b[0].localeCompare(a[0]));
 
         function openPanel(type) {
-            document.getElementById('mobile-menu').classList.add('hidden');
+            setMobileMenu(false);
             let data;
             try { data = loadData(); } catch (e) { showToast('Data tidak bisa dibaca'); return; }
             let html = '';
@@ -920,7 +953,7 @@
             ['tentang', 'lokasi'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== page));
             document.getElementById('page-menu').classList.toggle('hidden', page !== 'menu');
             document.getElementById('cart-bar').classList.toggle('hidden', page !== 'menu');
-            document.getElementById('mobile-menu').classList.add('hidden');
+            setMobileMenu(false);
             closePanel();
             window.scrollTo(0, 0);
         }
@@ -936,9 +969,13 @@
         }
 
         // Kontrol Mobile Menu
+        function setMobileMenu(open) {
+            document.getElementById('mobile-menu').classList.toggle('hidden', !open);
+            document.getElementById('burger').classList.toggle('open', open);
+            document.getElementById('burger').setAttribute('aria-expanded', open);
+        }
         function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            setMobileMenu(document.getElementById('mobile-menu').classList.contains('hidden'));
         }
 
         // Toast Notification
@@ -958,6 +995,7 @@
             loadMenu();
             renderMenu();
             updateCartUI();
+            animateMenu(1800); // mulai setelah animasi pembuka
             if (window.lucide) lucide.createIcons();
             // Ambil menu online saat dibuka, saat kembali ke aplikasi, dan tiap 30 detik
             syncMenu();
