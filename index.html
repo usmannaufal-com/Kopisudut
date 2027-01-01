@@ -1,1017 +1,337 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kopi Sudut Ruko — Ngopi Hangat & Nyaman di Sudut Kota</title>
-    <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#1f3b2e">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        coffee: {
-                            50: '#fbf8f4',
-                            100: '#f5efe6',
-                            200: '#e9dcc9',
-                            300: '#d8c2a3',
-                            400: '#c39f76',
-                            500: '#b18151',
-                            600: '#98663d',
-                            700: '#7b4f32',
-                            800: '#5c3a25',
-                            900: '#3d2619',
-                            950: '#24150d',
-                        },
-                        forest: {
-                            800: '#1f3b2e',
-                            900: '#162b21',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Animasi pembuka (splash screen) */
-        #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1f3b2e; color: #fbf8f4; animation: splash-out .5s ease 1.8s forwards; }
-        #splash .logo { width: 88px; height: 88px; border-radius: 24px; background: #fbf8f4; color: #1f3b2e; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(0,0,0,.3); animation: splash-pop .7s cubic-bezier(.2,1.6,.4,1) both; }
-        #splash .logo svg { width: 44px; height: 44px; }
-        #splash .name { font: 700 24px 'Playfair Display', serif; animation: splash-up .6s ease .35s both; }
-        #splash .sub { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #d8c2a3; animation: splash-up .6s ease .5s both; }
-        #splash .bar { width: 120px; height: 3px; margin-top: 14px; border-radius: 9px; overflow: hidden; background: rgba(251,248,244,.18); }
-        #splash .bar::after { content: ''; display: block; height: 100%; background: #c39f76; transform-origin: left; animation: splash-load 1.5s ease .2s both; }
-        @keyframes splash-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
-        @keyframes splash-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-        @keyframes splash-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        @keyframes splash-out { to { opacity: 0; visibility: hidden; transform: scale(1.06); } }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kopi Sudut Ruko — Kasir</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141210">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--cream:#f6f0e4;--cream2:#ebe2d0;--white:#fffdf9;--ink:#141210;--mute:#6f675c;--line:#e2d8c4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.4 Inter,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--white);border-radius:10px;padding:9px 14px;font-weight:600}
+button.dark,button.on{background:var(--ink);color:var(--cream)}
+button.soft{border-color:var(--line);background:var(--cream)}
+button:disabled{opacity:.4;cursor:default}
+input,select{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:9px 12px;width:100%;min-width:0}
+#app{display:grid;grid-template-columns:200px 1fr 320px;height:100vh;height:100dvh}
+#app.wide{grid-template-columns:200px 1fr}
+#app.wide #order{display:none}
+nav{background:var(--white);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 0;overflow:auto}
+nav h1{font:700 18px Georgia,serif;text-align:center;padding:0 10px 18px}
+nav button{border:0;border-radius:0;text-align:left;padding:12px 22px;background:none;color:var(--mute);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--cream)}
+nav .out{margin-top:auto}
+main{overflow:auto;padding:20px}
+#order{background:var(--white);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:16px;gap:10px;overflow:auto}
+h2{font:700 20px Georgia,serif;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.mute{color:var(--mute);font-size:12px}
+.cats{display:flex;gap:8px;margin:14px 0;overflow:auto;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pic{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--cream2)}
+.item b{min-height:40px}
+.item button{width:100%}
+.lines{flex:1;min-height:90px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qty button{padding:1px 10px}
+.total{font-size:18px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stats b{display:block;font-size:20px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;color:var(--mute)}
+td .pic{width:36px;height:36px}
+dialog{margin:auto;border:0;border-radius:16px;padding:20px;width:min(380px,92vw);background:var(--white);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;gap:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;display:none;z-index:9}
+#print,#bar{display:none}
 
-        /* Efek cahaya lewat di semua halaman */
-        #shine { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
-        #shine::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,205,120,.14) 35%, rgba(255,255,255,.38) 50%, rgba(255,205,120,.14) 65%, transparent); transform: translateX(-150%) skewX(-18deg); animation: shine 4.5s ease-in-out 2.2s infinite; }
-        @keyframes shine { 0% { transform: translateX(-150%) skewX(-18deg); } 55%, 100% { transform: translateX(350%) skewX(-18deg); } }
-
-        @media (prefers-reduced-motion: reduce) {
-            #splash .logo, #splash .name, #splash .sub, #splash .bar::after { animation: none; }
-            #shine { display: none; }
-        }
-        /* Animasi tombol garis tiga dan daftar menunya */
-        #burger { transition: transform .2s ease; }
-        #burger:active { transform: scale(.85); }
-        #burger path { transform-origin: 12px 12px; transition: transform .3s ease, opacity .2s ease; }
-        #burger.open .l1 { transform: rotate(45deg) translate(0, 6px) ; }
-        #burger.open .l2 { opacity: 0; transform: scaleX(0); }
-        #burger.open .l3 { transform: rotate(-45deg) translate(0, -6px); }
-        #mobile-menu:not(.hidden) { transform-origin: top left; animation: drop .25s ease both; }
-        @keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.9); } }
-
-        /* Animasi kotak menu muncul bergantian */
-        #menu-grid.animate > article { animation: card-in .45s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--i) * 70ms + var(--wait, 0ms)); }
-        @keyframes card-in { from { opacity: 0; transform: translateY(24px) scale(.92); } }
-        @media (prefers-reduced-motion: reduce) {
-            #menu-grid.animate > article, #mobile-menu:not(.hidden) { animation: none; }
-            #burger path { transition: none; }
-        }
-
-        #print-area { display: none; }
-        #print-area p, #print-area h1 { margin: 0; }
-        @media print {
-                        body { background: #fff !important; }
-            body > *:not(#print-area) { display: none !important; }
-            html, body { margin: 0 !important; padding: 0 !important; }
-            #print-area { display: block; width: 48mm; margin: 0 auto; padding: 2mm 0; color: #000; font: 11px/1.3 monospace; }
-            #print-area p { margin: 0; }
-            #print-area h1 { margin: 0; font-size: 13px; font-weight: bold; text-align: center; }
-            #print-area p.c { text-align: center; }
-            #print-area hr { border: 0; border-top: 1px dashed #000; margin: 3px 0; }
-            #print-area table { width: 100%; border-collapse: collapse; }
-            #print-area td { vertical-align: top; }
-            #print-area td:last-child { text-align: right; white-space: nowrap; padding-left: 6px; }
-            #print-area .b { font-weight: bold; }
-        }
-    </style>
+#login{position:fixed;inset:0;background:var(--cream);display:grid;place-items:center;z-index:5}
+#login[hidden]{display:none}
+@media(max-width:900px){
+ #app,#app.wide{display:block;height:auto}
+ nav{flex-direction:row;padding:0;position:sticky;top:0;z-index:2;overflow-x:auto;border-bottom:1px solid var(--line)}
+ nav h1{display:none} nav .out{margin:0}
+ main{padding:14px} #order{border-left:0;border-top:1px solid var(--line)}
+ #app:not(.wide)~#bar.has{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:3}
+}
+@media print{
+ body{background:#fff} body>*{display:none!important}
+ #print{display:block!important;color:#000}
+ #print h3,#print .c{text-align:center}
+ #print table td,#print table th{padding:2px;white-space:normal;color:#000}
+ #print td:last-child{text-align:right}
+ #print.struk{width:48mm;margin:0 auto;font:11px/1.3 monospace}
+ #print hr{border:0;border-top:1px dashed #000;margin:5px 0}
+}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--ink);color:var(--cream);animation:out .5s ease 1.8s forwards}
+#splash svg{background:var(--cream);border-radius:24px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+#splash b{font:700 24px Georgia,serif;animation:pop .6s ease .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+#shine{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+#shine::before{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,214,140,.16) 35%,rgba(255,255,255,.45) 50%,rgba(255,214,140,.16) 65%,transparent);transform:translateX(-150%) skewX(-18deg);animation:shine 4.5s ease-in-out 2.2s infinite}
+@keyframes shine{0%{transform:translateX(-150%) skewX(-18deg)}55%,100%{transform:translateX(350%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){#splash svg,#splash b{animation:none}#shine{display:none}}
+</style>
 </head>
-<body class="bg-coffee-50 text-coffee-950 font-sans antialiased selection:bg-forest-800 selection:text-coffee-50">
+<body>
+<div id="splash" aria-hidden="true"><svg width="88" height="88" viewBox="0 0 84 84"><path d="M24 34h30v14a15 15 0 0 1-30 0zM54 37h4a7 7 0 0 1 0 14h-5M22 68h36M34 27v-8M44 27v-8" fill="none" stroke="#141210" stroke-width="3" stroke-linecap="round"/></svg><b>Kopi Sudut Ruko</b></div>
+<div id="shine" aria-hidden="true"></div>
+<div id="login"><form class="card" style="width:min(320px,90vw);display:grid;gap:12px" onsubmit="login(event)">
+ <h2 style="margin:0;text-align:center">Kopi Sudut Ruko</h2>
+ <input id="kasir" placeholder="Nama petugas kasir" required maxlength="30">
+ <button class="dark">Masuk</button></form></div>
+<div id="app"><nav id="nav"></nav><main id="main"></main><aside id="order"></aside></div>
+<button id="bar" class="dark" onclick="$('order').scrollIntoView({behavior:'smooth'})"></button><dialog id="dlg"></dialog><div id="toast"></div><div id="print"></div>
+<script>
+const DB_URL='https://kopisudut-a79aa-default-rtdb.asia-southeast1.firebasedatabase.app';
+const CATS=['Kopi','Non-Kopi','Camilan'];
+const DEF=[['Es Kopi Sudut Aren','Kopi',22000],['Caffè Latte Hangat','Kopi',26000],['Iced Americano','Kopi',20000],['Matcha Latte Ceremonial','Non-Kopi',28000],['Cokelat Klasik Ruko','Non-Kopi',25000],['Croissant Butter Hangat','Camilan',24000],['Kentang Goreng Rempah','Camilan',22000],['Pisang Goreng Gula Aren','Camilan',20000],['Lychee Iced Tea','Non-Kopi',23000]].map(([name,category,price],i)=>({id:i+1,name,category,price,img:''}));
+const PAGES={menu:'Menu',produk:'Daftar Produk',orders:'Order List',bills:'Bills',history:'History',settle:'Settlement',report:'Report',setting:'Setting'};
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Gagal menyimpan, memori penuh');return false}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const pad=n=>String(n).padStart(2,'0');
+const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const when=t=>new Date(t).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'});
 
-    <!-- Animasi pembuka -->
-    <div id="splash" aria-hidden="true">
-        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg></div>
-        <div class="name">Kopi Sudut Ruko</div>
-        <div class="sub">Kasir</div>
-        <div class="bar"></div>
-    </div>
-    <!-- Efek cahaya lewat -->
-    <div id="shine" aria-hidden="true"></div>
+let menu=get('kopisudut-menu-v1',null)||DEF;
+let extra=get('ks-extra',{});            // HPP & status, hanya di perangkat ini
+let db=get('ks-pos',{orders:[],seq:0});  // transaksi, hanya di perangkat ini
+let cfg=get('ks-cfg',{toko:'Kopi Sudut Ruko',service:0,pajak:0,meja:10});
+let user=get('ks-user','');
+let page='menu',cat='Semua',q='',from=day(Date.now()),to=from,cur,busy=false;
+const blank=()=>({id:null,no:null,type:'Dine In',table:'1',items:[],disc:0});
+cur=get('ks-cur',null)||blank();
 
+function norm(list){return list.filter(Boolean).map((m,i)=>({id:Number(m.id)||i+1,name:String(m.name||'Tanpa nama'),price:Math.max(0,Math.round(Number(m.price)||0)),category:CATS.includes(m.category)?m.category:'Kopi',img:String(m.img||'')}))}
+async function fetchMenu(){
+ const r=await fetch(DB_URL+'/menu.json',{cache:'no-store'});
+ if(!r.ok)throw 0;
+ const d=await r.json();
+ return d===null?null:norm(JSON.parse(d));
+}
+async function sync(){try{const l=await fetchMenu();if(l){menu=l;put('kopisudut-menu-v1',l);if(page==='menu'||page==='produk')draw()}}catch(e){}}
+async function saveMenu(change){
+ if(busy)return false;busy=true;
+ try{
+  const list=change((await fetchMenu())||menu);
+  const r=await fetch(DB_URL+'/menu.json',{method:'PUT',body:JSON.stringify(JSON.stringify(list))});
+  if(!r.ok)throw 0;
+  menu=list;put('kopisudut-menu-v1',list);return true;
+ }catch(e){toast('Gagal simpan, cek internet');return false}
+ finally{busy=false}
+}
 
-    <!-- Header Kasir -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-coffee-50/95 backdrop-blur-md border-b border-coffee-200">
-        <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-16">
-            <div class="flex items-center gap-2">
-            <button id="burger" onclick="toggleMobileMenu()" class="p-2 -ml-2 rounded-xl text-coffee-900 hover:bg-coffee-100" aria-label="Buka Menu" aria-expanded="false">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
-            </button>
-            <button onclick="showPage('menu')" class="flex items-center gap-3 text-left">
-                <span class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-50 flex items-center justify-center"><i data-lucide="coffee" class="w-5 h-5"></i></span>
-                <span class="flex flex-col">
-                    <span class="font-serif font-bold text-lg leading-none text-coffee-900">Kopi Sudut Ruko</span>
-                    <span class="text-[11px] uppercase tracking-widest text-coffee-600 mt-0.5">Kasir</span>
-                </span>
-            </button>
-            </div>
-        </div>
-        <div id="mobile-menu" class="hidden absolute left-2 top-16 w-60 bg-white border border-coffee-200 rounded-2xl p-2 shadow-xl">
-            <button onclick="showPage('menu')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="layout-grid" class="w-4 h-4 text-forest-800"></i>Menu Kasir</button>
-            <button onclick="openPanel('history')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="history" class="w-4 h-4 text-forest-800"></i>History</button>
-            <button onclick="openPanel('settlement')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="wallet" class="w-4 h-4 text-forest-800"></i>Settlement</button>
-            <button onclick="openPanel('report')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="bar-chart-3" class="w-4 h-4 text-forest-800"></i>Report</button>
-            <button onclick="openPanel('settings')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="settings" class="w-4 h-4 text-forest-800"></i>Pengaturan Menu</button>
-            <button onclick="showPage('tentang')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="info" class="w-4 h-4 text-forest-800"></i>Tentang</button>
-            <button onclick="showPage('lokasi')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-coffee-900 hover:bg-coffee-100 text-left"><i data-lucide="map-pin" class="w-4 h-4 text-forest-800"></i>Lokasi & Kontak</button>
-        </div>
-    </header>
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2500)}
+function login(e){e.preventDefault();user=$('kasir').value.trim();if(!user)return;put('ks-user',user);$('login').hidden=true;draw()}
+function logout(){user='';put('ks-user','');$('kasir').value='';$('login').hidden=false}
+function go(p){page=p;draw();$('main').scrollTop=0}
+const pic=m=>m&&m.img?`<img class="pic" src="${esc(m.img)}" alt="" onerror="this.outerHTML=tile()">`:tile();
+function tile(){return '<svg class="pic" viewBox="0 0 84 84" aria-hidden="true"><path d="M24 34h30v14a15 15 0 0 1-30 0zM54 37h4a7 7 0 0 1 0 14h-5M22 68h36M34 27v-8M44 27v-8" fill="none" stroke="#141210" stroke-width="3" stroke-linecap="round"/></svg>'}
+const table=(heads,rows,none)=>rows.length?`<div class="card scroll"><table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.join('')}</table></div>`:`<div class="card mute">${none}</div>`;
+const stat=(a,b)=>`<div class="card"><span class="mute">${a}</span><b>${b}</b></div>`;
 
-    <!-- Menu Kasir -->
-    <main id="page-menu" class="max-w-5xl mx-auto px-3 pt-20 pb-28">
-        <div class="flex gap-2 overflow-x-auto py-2 mb-2" id="filter-container">
-            <button data-category="Semua" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-forest-800 text-coffee-50 shadow-sm">Semua</button>
-            <button data-category="Kopi" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-coffee-100 text-coffee-800">Kopi</button>
-            <button data-category="Non-Kopi" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-coffee-100 text-coffee-800">Non-Kopi</button>
-            <button data-category="Camilan" class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-coffee-100 text-coffee-800">Camilan</button>
-        </div>
-        <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-    </main>
+function calc(o){
+ const sub=o.items.reduce((t,i)=>t+i.price*i.qty,0),disc=Math.min(o.disc||0,sub),base=sub-disc;
+ const service=Math.round(base*(o.serviceRate??cfg.service)/100),tax=Math.round((base+service)*(o.taxRate??cfg.pajak)/100);
+ return{sub,disc,service,tax,total:base+service+tax};
+}
 
-    <!-- Tentang Kami / Suasana Ruko Section -->
-    <section id="tentang" class="hidden pt-24 py-16 sm:py-24 bg-coffee-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <!-- Image Collage -->
-                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-                    <div class="space-y-4">
-                        <img src="https://placehold.co/500x600/1f3b2e/f5efe6?text=Area+Indoor+AC"
-                             onerror="this.onerror=null;this.src='https://placehold.co/500x600/1f3b2e/f5efe6?text=Indoor+AC'"
-                             alt="Area Indoor AC Kopi Sudut Ruko"
-                             class="w-full h-56 sm:h-72 object-cover rounded-3xl shadow-md border-2 border-white">
-                        <div class="bg-forest-800 text-coffee-50 p-5 rounded-3xl shadow-md">
-                            <p class="font-serif text-3xl font-bold">2 Lantai</p>
-                            <p class="text-xs text-coffee-200 mt-1">Area outdoor di lantai atas.</p>
-                        </div>
-                    </div>
-                    <div class="space-y-4 pt-6 sm:pt-10">
-                        <div class="bg-coffee-800 text-coffee-50 p-5 rounded-3xl shadow-md">
-                            <p class="font-serif text-3xl font-bold">100%</p>
-                            <p class="text-xs text-coffee-200 mt-1">Biji kopi Arabika & Robusta Nusantara segar.</p>
-                        </div>
-                        <img src="https://placehold.co/500x600/7b4f32/f5efe6?text=Teras+Outdoor+Ruko"
-                             onerror="this.onerror=null;this.src='https://placehold.co/500x600/7b4f32/f5efe6?text=Outdoor'"
-                             alt="Area Outdoor Kopi Sudut Ruko"
-                             class="w-full h-56 sm:h-72 object-cover rounded-3xl shadow-md border-2 border-white">
-                    </div>
-                </div>
+/* ---------- menu & pesanan ---------- */
+function grid(){
+ const l=menu.filter(m=>(extra[m.id]?.active??true)&&(cat==='Semua'||m.category===cat)&&m.name.toLowerCase().includes(q.toLowerCase()));
+ return l.map(m=>`<div class="card item">${pic(m)}<b>${esc(m.name)}</b><span>${rp(m.price)}</span><button class="dark" onclick="add(${m.id})">+ Tambah</button></div>`).join('')||'<p class="mute">Menu tidak ditemukan</p>';
+}
+function add(id){const m=menu.find(x=>x.id===id),i=cur.items.find(x=>x.id===id&&x.price===m.price);
+ i?i.qty++:cur.items.push({id,name:m.name,price:m.price,hpp:extra[id]?.hpp||0,qty:1});drawOrder()}
+function qty(n,d){cur.items[n].qty+=d;if(cur.items[n].qty<1)cur.items.splice(n,1);drawOrder()}
+function set(k,v){cur[k]=v;drawOrder()}
+function clearOrder(){if(cur.items.length&&!confirm('Kosongkan layar pesanan ini?'))return;cur=blank();drawOrder()}
+function drawOrder(){
+ put('ks-cur',cur);
+ const t=calc(cur),has=cur.items.length;
+ $('bar').className=has?'dark has':'dark';$('bar').textContent=`Lihat pesanan (${cur.items.reduce((a,i)=>a+i.qty,0)}) · ${rp(t.total)}`;
+ $('order').innerHTML=`<div><h2 style="margin:0">Detail Pesanan</h2><span class="mute">${when(Date.now())} · Kasir: ${esc(user)} · ${cur.no?esc(cur.no):'Baru'}</span></div>
+ <div class="row">${['Dine In','Take Away'].map(x=>`<button class="${cur.type===x?'on':'soft'}" onclick="set('type','${x}')">${x}</button>`).join('')}
+ ${cur.type==='Dine In'?`<select aria-label="Meja" onchange="set('table',this.value)">${Array.from({length:cfg.meja},(_,i)=>`<option value="${i+1}" ${cur.table==i+1?'selected':''}>Meja ${i+1}</option>`).join('')}</select>`:''}</div>
+ <div class="lines">${cur.items.map((i,n)=>`<div class="line"><div><b>${esc(i.name)}</b><br><span class="row qty"><button class="soft" onclick="qty(${n},-1)" aria-label="Kurangi">−</button>${i.qty}<button class="soft" onclick="qty(${n},1)" aria-label="Tambah">+</button></span></div><span>${rp(i.price*i.qty)}</span></div>`).join('')||'<p class="mute">Belum ada pesanan</p>'}</div>
+ <div class="row between"><span>Subtotal</span><span>${rp(t.sub)}</span></div>
+ <div class="row between"><span>Diskon (Rp)</span><input type="number" min="0" inputmode="numeric" style="width:120px;text-align:right" value="${cur.disc||''}" onchange="set('disc',Math.max(0,+this.value||0))"></div>
+ ${t.service?`<div class="row between"><span>Layanan</span><span>${rp(t.service)}</span></div>`:''}${t.tax?`<div class="row between"><span>Pajak</span><span>${rp(t.tax)}</span></div>`:''}
+ <div class="row between total"><span>Total</span><span>${rp(t.total)}</span></div>
+ <div class="row"><button style="flex:1" ${has?'':'disabled'} onclick="receipt(cur)">Cetak</button><button class="soft" style="flex:1" onclick="clearOrder()">Kosongkan</button></div>
+ <button ${has?'':'disabled'} onclick="hold()">Simpan Order</button>
+ <button class="dark" ${has?'':'disabled'} onclick="payDialog()">Bayar ${rp(t.total)}</button>`;
+}
+function record(extraFields){
+ const now=Date.now();let o=db.orders.find(x=>x.id===cur.id);
+ if(!o){db.seq++;o={id:now,no:'KS'+day(now).replace(/-/g,'')+'-'+String(db.seq).padStart(4,'0'),time:now,status:'open'};db.orders.push(o)}
+ Object.assign(o,{type:cur.type,table:cur.table,items:cur.items.map(i=>({...i})),disc:cur.disc,kasir:user,serviceRate:cfg.service,taxRate:cfg.pajak},extraFields);
+ return put('ks-pos',db)?o:null;
+}
+function hold(){if(record()){cur=blank();drawOrder();toast('Order disimpan di Bills')}}
+function payDialog(){
+ const total=calc(cur).total;
+ $('dlg').innerHTML=`<form onsubmit="pay(event)"><h2>Bayar ${rp(total)}</h2>
+ <select id="method" onchange="$('cashbox').hidden=this.value!=='Tunai';$('cash').required=this.value==='Tunai'"><option>Tunai</option><option>QRIS</option><option>Debit</option><option>Transfer</option></select>
+ <div id="cashbox"><input id="cash" type="number" inputmode="numeric" min="${total}" required placeholder="Uang diterima" oninput="$('change').textContent=rp(Math.max(0,this.value-${total}))">
+ <div class="row wrap" style="margin-top:8px">${[...new Set([total,50000,100000,200000])].filter(v=>v>=total).map(v=>`<button type="button" class="soft" onclick="$('cash').value=${v};$('cash').oninput()">${rp(v)}</button>`).join('')}</div>
+ <div class="row between total" style="margin-top:8px"><span>Kembalian</span><span id="change">Rp 0</span></div></div>
+ <button class="dark">Selesaikan pembayaran</button><button type="button" onclick="$('dlg').close()">Batal</button></form>`;
+ $('dlg').showModal();
+}
+function pay(e){
+ e.preventDefault();
+ const method=$('method').value,total=calc(cur).total,cash=method==='Tunai'?+$('cash').value:total;
+ const o=record({status:'paid',paidAt:Date.now(),method,cash,settled:false});
+ if(!o)return;
+ cur=blank();drawOrder();
+ $('dlg').innerHTML=`<form method="dialog"><h2>Pembayaran berhasil</h2><div class="row between total"><span>Kembalian</span><span>${rp(cash-total)}</span></div><button type="button" class="dark" onclick="reprint(${o.id})">Cetak struk</button><button>Transaksi baru</button></form>`;
+}
 
-                <!-- Story & Facilities -->
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-forest-800">Tentang Kami & Suasana Ruko</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-950 leading-tight">
-                        Lebih dari Sekadar Kedai Kopi di Deretan Ruko
-                    </h2>
-                    <p class="text-coffee-700 leading-relaxed text-sm sm:text-base">
-                        Berawal dari keinginan menghadirkan ruang singgah yang akrab di lingkungan sendiri, <strong>Kopi Sudut Ruko</strong> memadukan desain kayu hangat, pencahayaan lembut, dan fasilitas kerja lengkap agar siapa pun betah berlama-lama—baik untuk menyelesaikan tugas, rapat santai, atau sekadar melepas penat sore hari.
-                    </p>
+/* ---------- cetak ---------- */
+function doPrint(html,cls){
+ $('print').className=cls;$('print').innerHTML=html;
+ let s=$('pagesize');if(!s){s=document.createElement('style');s.id='pagesize';document.head.appendChild(s)}
+ s.textContent=cls==='struk'?'@page{size:58mm auto;margin:0}':'@page{size:A4;margin:14mm}';
+ window.print();
+}
+function receipt(o){
+ const t=calc(o),r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+ doPrint(`<h3>${esc(cfg.toko)}</h3><p class="c">${when(o.paidAt||Date.now())}<br>${esc(o.no||'Belum dibayar')} · ${o.type}${o.type==='Dine In'?' · Meja '+esc(o.table):''}<br>Kasir: ${esc(o.kasir||user)}</p><hr><table>${o.items.map(i=>r(i.qty+'x '+esc(i.name),rp(i.qty*i.price))).join('')}</table><hr><table>${r('Subtotal',rp(t.sub))}${t.disc?r('Diskon','-'+rp(t.disc)):''}${t.service?r('Layanan',rp(t.service)):''}${t.tax?r('Pajak',rp(t.tax)):''}${r('<b>TOTAL</b>','<b>'+rp(t.total)+'</b>')}${o.method?r(o.method,rp(o.cash))+r('Kembali',rp(o.cash-t.total)):''}</table><hr><p class="c">Terima kasih!</p>`,'struk');
+}
+const reprint=id=>receipt(db.orders.find(o=>o.id===id));
+function openOrder(id){
+ if(cur.items.length&&cur.id!==id&&!confirm('Pesanan di layar belum disimpan. Ganti?'))return;
+ const o=db.orders.find(x=>x.id===id);
+ cur={id:o.id,no:o.no,type:o.type,table:o.table,items:o.items.map(i=>({...i})),disc:o.disc};
+ go('menu');
+}
+function voidOrder(id){if(!confirm('Batalkan order ini?'))return;db.orders.find(o=>o.id===id).status='void';put('ks-pos',db);if(cur.id===id)cur=blank();draw()}
 
-                    <!-- Facilities Grid -->
-                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
-                        <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-coffee-200/70 shadow-sm">
-                            <div class="w-10 h-10 rounded-xl bg-coffee-100 text-forest-800 flex items-center justify-center shrink-0">
-                                <i data-lucide="car" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-sm text-coffee-950">Parkir Ruko Luas</h3>
-                                <p class="text-xs text-coffee-600 mt-0.5">Akses mudah untuk motor dan mobil langsung di depan.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+/* ---------- ringkasan ---------- */
+function sum(list){
+ const r={items:{},methods:{},total:0,qty:0,hpp:0,net:0,service:0,tax:0,disc:0};
+ list.forEach(o=>{const t=calc(o);r.total+=t.total;r.net+=t.sub-t.disc;r.service+=t.service;r.tax+=t.tax;r.disc+=t.disc;
+  r.methods[o.method]=(r.methods[o.method]||0)+t.total;
+  o.items.forEach(i=>{const x=r.items[i.name]||(r.items[i.name]={qty:0,total:0,hpp:0});x.qty+=i.qty;x.total+=i.qty*i.price;x.hpp+=i.qty*(i.hpp||0);r.qty+=i.qty;r.hpp+=i.qty*(i.hpp||0)})});
+ return r;
+}
+const paid=()=>db.orders.filter(o=>o.status==='paid');
+const itemTable=r=>table(['Menu','Qty','Penjualan','Modal'],Object.entries(r.items).sort((a,b)=>b[1].qty-a[1].qty).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.qty}</td><td>${rp(v.total)}</td><td>${rp(v.hpp)}</td></tr>`),'Belum ada menu terjual');
+const orderTable=(list,actions,none)=>table(['No. Order','Waktu','Tipe','Kasir','Status','Total',''],[...list].reverse().map(o=>`<tr><td>${o.no}</td><td>${when(o.paidAt||o.time)}</td><td>${o.type}${o.type==='Dine In'?' · '+esc(o.table):''}</td><td>${esc(o.kasir)}</td><td>${{open:'Belum bayar',paid:'Lunas · '+o.method,void:'Batal'}[o.status]}</td><td>${rp(calc(o).total)}</td><td>${actions(o)}</td></tr>`),none);
+const btn=(label,fn)=>`<button class="soft" onclick="${fn}">${label}</button> `;
 
-    <!-- Lokasi, Jam Buka & Kontak Section -->
-    <section id="lokasi" class="hidden pt-24 min-h-screen py-16 sm:py-24 bg-forest-900 text-coffee-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-coffee-300">Lokasi & Kontak</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
-                        Mampir ke Ruko Kami Hari Ini
-                    </h2>
-                    <p class="text-coffee-200 text-sm sm:text-base leading-relaxed">
-                        Posisi kami sangat mudah ditemukan di deretan ruko sudut jalan utama. Cocok untuk tempat janjian sebelum atau sesudah beraktivitas.
-                    </p>
+function settle(){
+ const l=paid().filter(o=>!o.settled);
+ if(!l.length||!confirm('Tutup kasir sekarang? Transaksi ini ditandai sudah disetor.'))return;
+ printSettle();l.forEach(o=>o.settled=true);put('ks-pos',db);draw();
+}
+function summaryRows(r){return [['Penjualan setelah diskon',r.net],['Layanan',r.service],['Pajak',r.tax],...Object.entries(r.methods),['TOTAL',r.total]].map(([a,b])=>`<tr><td>${a}</td><td>${rp(b)}</td></tr>`).join('')}
+function printSettle(){
+ const l=paid().filter(o=>!o.settled),r=sum(l);
+ doPrint(`<h3>${esc(cfg.toko)}</h3><p class="c">REKAP TUTUP KASIR<br>${when(Date.now())}<br>Kasir: ${esc(user)}<br>${l.length} transaksi</p><hr><table>${Object.entries(r.items).map(([n,v])=>`<tr><td>${esc(n)} x${v.qty}</td><td>${rp(v.total)}</td></tr>`).join('')}</table><hr><table>${summaryRows(r)}</table>`,'struk');
+}
+const inRange=()=>paid().filter(o=>day(o.paidAt)>=from&&day(o.paidAt)<=to);
+function printReport(){
+ const l=inRange(),r=sum(l);
+ doPrint(`<h3>LAPORAN PENJUALAN<br>${esc(cfg.toko)}</h3><p class="c">${from} s.d. ${to} · ${l.length} transaksi · ${r.qty} produk · Laba kotor ${rp(r.net-r.hpp)}</p><hr>${orderTable(l,()=>'','Tidak ada transaksi')}<hr>${itemTable(r)}<hr><table>${summaryRows(r)}</table>`,'a4');
+}
 
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-300 flex items-center justify-center shrink-0">
-                                <i data-lucide="map-pin" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-sm text-white">Alamat Ruko</h3>
-                                <p class="text-sm text-coffee-200 mt-0.5">Komplek Ruko Melati Blok C No. 12, Jl. Sudirman Raya, Jakarta Pusat 10610</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-coffee-300 flex items-center justify-center shrink-0">
-                                <i data-lucide="clock" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-sm text-white">Jam Operasional</h3>
-                                <p class="text-sm text-coffee-200 mt-0.5">Senin – Jumat: 08.00 – 22.00 WIB</p>
-                                <p class="text-sm text-coffee-200">Sabtu – Minggu: 08.00 – 23.00 WIB</p>
-                            </div>
-                        </div>
-                    </div>
+/* ---------- produk ---------- */
+let draftImg='';
+function editProduct(id){
+ const m=menu.find(x=>x.id===id)||{name:'',price:'',category:CATS[0],img:''},e=extra[id]||{};draftImg=m.img;
+ $('dlg').innerHTML=`<form onsubmit="saveProduct(event,${id||0})"><h2>${id?'Edit':'Tambah'} Produk</h2>
+ <input id="p-name" placeholder="Nama produk" required value="${esc(m.name)}">
+ <select id="p-cat">${CATS.map(c=>`<option ${c===m.category?'selected':''}>${c}</option>`).join('')}</select>
+ <input id="p-price" type="number" min="0" required placeholder="Harga jual" value="${m.price}">
+ <input id="p-hpp" type="number" min="0" placeholder="Harga modal (HPP)" value="${e.hpp||''}">
+ <label class="mute">Foto<input type="file" accept="image/*" onchange="pickImage(this)"></label>
+ <label class="row"><input id="p-active" type="checkbox" style="width:auto" ${e.active===false?'':'checked'}> Aktif (tampil di kasir)</label>
+ <button class="dark">Simpan</button>${id?`<button type="button" onclick="deleteProduct(${id})">Hapus produk</button>`:''}<button type="button" onclick="$('dlg').close()">Batal</button></form>`;
+ $('dlg').showModal();
+}
+function pickImage(input){
+ const f=input.files[0];if(!f)return;
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,400,400);draftImg=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(url);toast('Foto siap')};
+ img.onerror=()=>toast('Foto tidak bisa dibaca');img.src=url;
+}
+async function saveProduct(ev,id){
+ ev.preventDefault();
+ const item={id:id||Date.now(),name:$('p-name').value.replace(/[<>"`\\]/g,'').trim(),price:Math.round(+$('p-price').value),category:$('p-cat').value,img:draftImg};
+ const e={hpp:+$('p-hpp').value||0,active:$('p-active').checked};
+ const old=menu.find(m=>m.id===id);
+ const changed=!old||['name','price','category','img'].some(k=>old[k]!==item[k]);
+ if(changed&&!await saveMenu(l=>l.some(m=>m.id===item.id)?l.map(m=>m.id===item.id?item:m):[...l,item]))return;
+ extra[item.id]=e;put('ks-extra',extra);$('dlg').close();draw();toast('Produk disimpan');
+}
+async function deleteProduct(id){if(!confirm('Hapus produk ini dari semua HP?'))return;if(await saveMenu(l=>l.filter(m=>m.id!==id))){$('dlg').close();draw()}}
 
-                    <div class="flex flex-col sm:flex-row gap-3 pt-4">
-                        <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Sudut%20Ruko%2C%20saya%20mau%20reservasi%20meja." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-coffee-500 hover:bg-coffee-400 text-coffee-950 font-semibold px-6 py-3 rounded-full transition-all shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Chat WhatsApp</span>
-                        </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-800/80 border border-coffee-300/30 text-coffee-50 font-medium px-6 py-3 rounded-full transition-all">
-                            <i data-lucide="instagram" class="w-4 h-4"></i>
-                            <span>@kopisudutruko</span>
-                        </a>
-                    </div>
-                </div>
+/* ---------- pengaturan ---------- */
+function saveCfg(e){e.preventDefault();cfg={toko:$('s-toko').value.trim(),service:Math.max(0,+$('s-service').value||0),pajak:Math.max(0,+$('s-pajak').value||0),meja:Math.max(1,Math.round(+$('s-meja').value)||1)};put('ks-cfg',cfg);draw();toast('Pengaturan disimpan')}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({db,cfg,extra})]));a.download='cadangan-kasir-'+day(Date.now())+'.json';a.click()}
+async function restore(input){
+ try{const d=JSON.parse(await input.files[0].text());if(!Array.isArray(d.db.orders))throw 0;
+  if(!confirm('Ganti semua data kasir di perangkat ini?'))return;
+  db=d.db;cfg=d.cfg;extra=d.extra;put('ks-pos',db);put('ks-cfg',cfg);put('ks-extra',extra);cur=blank();draw();toast('Data dipulihkan')}
+ catch(e){toast('File cadangan tidak valid')}
+}
 
-                <!-- Map Placeholder Card -->
-                <div class="lg:col-span-6">
-                    <div class="bg-forest-800 rounded-3xl p-3 border border-coffee-200/15 shadow-2xl">
-                        <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-coffee-900">
-                            <img src="https://placehold.co/800x500/24150d/e9dcc9?text=Peta+Lokasi+%E2%80%A2+Ruko+Melati+Blok+C+No.+12"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/24150d/e9dcc9?text=Lokasi+Kopi+Sudut+Ruko'"
-                                 alt="Peta lokasi Kopi Sudut Ruko"
-                                 class="w-full h-full object-cover opacity-90">
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <a href="https://maps.google.com/?q=Jakarta+Pusat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-coffee-950 font-semibold text-sm px-5 py-2.5 rounded-full shadow-xl hover:bg-coffee-100 transition-colors">
-                                    <i data-lucide="navigation" class="w-4 h-4 text-forest-800"></i>
-                                    <span>Buka di Google Maps</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cart Drawer / Modal -->
-    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
-        <!-- Backdrop -->
-        <div onclick="closeCart()" class="absolute inset-0 bg-coffee-950/60 backdrop-blur-sm transition-opacity"></div>
-        <!-- Drawer Panel -->
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-coffee-50 shadow-2xl flex flex-col">
-            <!-- Header -->
-            <div class="flex items-center justify-between px-6 py-5 border-b border-coffee-200 bg-white">
-                <div class="flex items-center gap-2.5">
-                    <i data-lucide="shopping-bag" class="w-5 h-5 text-forest-800"></i>
-                    <h3 class="font-serif font-bold text-xl text-coffee-950">Pesanan Kamu</h3>
-                </div>
-                <button onclick="closeCart()" class="p-2 rounded-full text-coffee-600 hover:bg-coffee-100 transition-colors" aria-label="Tutup Keranjang">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Cart Items List -->
-            <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
-                <!-- Populated via JS -->
-            </div>
-
-            <!-- Customer Name & Notes + Checkout -->
-            <div class="border-t border-coffee-200 bg-white px-6 py-4 space-y-3 max-h-[60%] overflow-y-auto">
-                <div>
-                    <label for="customer-name" class="block text-xs font-semibold text-coffee-800 mb-1.5">Nama Pemesan</label>
-                    <input type="text" id="customer-name" placeholder="Contoh: Budi" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 bg-coffee-50/50">
-                </div>
-                <div>
-                    <label for="order-note" class="block text-xs font-semibold text-coffee-800 mb-1.5">Catatan (Opsional)</label>
-                    <input type="text" id="order-note" placeholder="Contoh: Less sugar, ambil jam 14.00" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-coffee-200 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 bg-coffee-50/50">
-                </div>
-                <div class="flex items-center justify-between pt-1">
-                    <span class="text-sm font-medium text-coffee-700">Total Estimasi</span>
-                    <span id="cart-total" class="font-serif font-bold text-xl text-coffee-950">Rp 0</span>
-                </div>
-                <fieldset>
-                    <legend class="block text-xs font-semibold text-coffee-800 mb-1.5">Pembayaran</legend>
-                    <div class="grid grid-cols-2 gap-3">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="pay" value="Tunai" class="peer sr-only" checked>
-                            <span class="flex flex-col items-center gap-1 rounded-2xl border-2 border-coffee-200 bg-coffee-50 text-coffee-800 py-3 transition-all peer-checked:border-forest-800 peer-checked:bg-forest-800 peer-checked:text-coffee-50 peer-checked:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-coffee-500">
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
-                                <span class="font-serif font-bold text-base leading-none">Tunai</span>
-                                <span class="text-[11px] opacity-80">Uang cash</span>
-                            </span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="pay" value="QRIS" class="peer sr-only">
-                            <span class="flex flex-col items-center gap-1 rounded-2xl border-2 border-coffee-200 bg-coffee-50 text-coffee-800 py-3 transition-all peer-checked:border-forest-800 peer-checked:bg-forest-800 peer-checked:text-coffee-50 peer-checked:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-coffee-500">
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M21 21v-4M14 21h3"/></svg>
-                                <span class="font-serif font-bold text-base leading-none">QRIS</span>
-                                <span class="text-[11px] opacity-80">Scan kode</span>
-                            </span>
-                        </label>
-                    </div>
-                </fieldset>
-                <button onclick="checkout()" class="w-full inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-900 text-coffee-50 font-semibold py-3.5 rounded-full shadow-md active:scale-95">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span>Print / Cetak</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tombol Keranjang (bawah) -->
-    <div id="cart-bar" class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-coffee-200 p-3">
-        <button onclick="openCart()" class="max-w-5xl mx-auto w-full flex items-center justify-between bg-forest-800 text-coffee-50 font-semibold px-5 py-3.5 rounded-full active:scale-95">
-            <span class="flex items-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Keranjang
-                <span id="cart-badge" class="hidden min-w-[22px] h-[22px] px-1 rounded-full bg-coffee-500 text-white text-xs flex items-center justify-center">0</span>
-            </span>
-            <span id="bar-total">Rp 0</span>
-        </button>
-    </div>
-
-    <!-- Panel History / Settlement / Report -->
-    <div id="panel" class="fixed inset-0 z-50 hidden bg-coffee-50 flex flex-col">
-        <div class="flex items-center justify-between px-4 h-16 border-b border-coffee-200 bg-white">
-            <h3 id="panel-title" class="font-serif font-bold text-xl"></h3>
-            <button onclick="closePanel()" class="p-2 rounded-full hover:bg-coffee-100" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div id="panel-body" class="flex-1 overflow-y-auto p-4 w-full max-w-2xl mx-auto space-y-3"></div>
-    </div>
-
-    <div id="print-area"></div>
-
-    <!-- Custom Toast Notification (No alert!) -->
-    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] whitespace-nowrap pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-coffee-950 text-coffee-50 text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-coffee-400"></i>
-        <span id="toast-message">Ditambahkan ke pesanan</span>
-    </div>
-
-    <!-- JavaScript Application Logic -->
-    <script>
-        // Data Menu Kopi Sudut Ruko
-        const menuItems = [
-            {
-                id: 1,
-                name: 'Es Kopi Sudut Aren',
-                category: 'Kopi',
-                price: 22000,
-                desc: 'Espresso house blend dengan susu segar creamy dan gula aren organik pilihan.',
-                img: 'https://placehold.co/600x420/5c3a25/f5efe6?text=Es+Kopi+Aren',
-                badge: 'Terlaris'
-            },
-            {
-                id: 2,
-                name: 'Caffè Latte Hangat',
-                category: 'Kopi',
-                price: 26000,
-                desc: 'Paduan seimbang single-shot espresso dan microfoam susu yang lembut.',
-                img: 'https://placehold.co/600x420/7b4f32/f5efe6?text=Caffe+Latte',
-                badge: ''
-            },
-            {
-                id: 3,
-                name: 'Iced Americano',
-                category: 'Kopi',
-                price: 20000,
-                desc: 'Espresso double-shot segar dengan aroma cokelat hitam dan sedikit citrus.',
-                img: 'https://placehold.co/600x420/3d2619/f5efe6?text=Iced+Americano',
-                badge: ''
-            },
-            {
-                id: 4,
-                name: 'Matcha Latte Ceremonial',
-                category: 'Non-Kopi',
-                price: 28000,
-                desc: 'Bubuk matcha Jepang premium yang manisnya pas dan menenangkan.',
-                img: 'https://placehold.co/600x420/1f3b2e/f5efe6?text=Matcha+Latte',
-                badge: 'Favorit'
-            },
-            {
-                id: 5,
-                name: 'Cokelat Klasik Ruko',
-                category: 'Non-Kopi',
-                price: 25000,
-                desc: 'Cokelat pekat hangat atau dingin dengan sentuhan rasa karamel lembut.',
-                img: 'https://placehold.co/600x420/4a2e1d/f5efe6?text=Cokelat+Klasik',
-                badge: ''
-            },
-            {
-                id: 6,
-                name: 'Croissant Butter Hangat',
-                category: 'Camilan',
-                price: 24000,
-                desc: 'Pastry renyah berlapis dengan aroma mentega harum, cocok teman ngopi.',
-                img: 'https://placehold.co/600x420/b18151/24150d?text=Croissant+Butter',
-                badge: ''
-            },
-            {
-                id: 7,
-                name: 'Kentang Goreng Rempah',
-                category: 'Camilan',
-                price: 22000,
-                desc: 'Kentang goreng garing berbumbu rempah khas disajikan dengan saus mayo.',
-                img: 'https://placehold.co/600x420/98663d/f5efe6?text=Kentang+Rempah',
-                badge: 'Pas Bareng'
-            },
-            {
-                id: 8,
-                name: 'Pisang Goreng Gula Aren',
-                category: 'Camilan',
-                price: 20000,
-                desc: 'Pisang kepok krispi dengan taburan gula aren bubuk dan parutan keju.',
-                img: 'https://placehold.co/600x420/7b4f32/f5efe6?text=Pisang+Aren',
-                badge: 'Terlaris'
-            },
-            {
-                id: 9,
-                name: 'Lychee Iced Tea',
-                category: 'Non-Kopi',
-                price: 23000,
-                desc: 'Teh hitam seduhan segar dengan sirup leci dan buah leci utuh yang manis.',
-                img: 'https://placehold.co/600x420/162b21/f5efe6?text=Lychee+Iced+Tea',
-                badge: ''
-            }
-        ];
-
-        // State Keranjang Belanja
-        let cart = [];
-        let activeCategory = 'Semua';
-
-        // Format Angka ke Rupiah
-        function formatRupiah(number) {
-            return 'Rp ' + number.toLocaleString('id-ID');
-        }
-
-        // Render Grid Menu berdasarkan kategori aktif
-        function renderMenu() {
-            const grid = document.getElementById('menu-grid');
-            const filtered = activeCategory === 'Semua'
-                ? menuItems
-                : menuItems.filter(item => item.category === activeCategory);
-
-            grid.innerHTML = filtered.map((item, i) => {
-                const qty = cart.find(i => i.id === item.id)?.qty || 0;
-                return `
-                <article style="--i:${i}" class="bg-white rounded-2xl overflow-hidden border ${qty ? 'border-forest-800 ring-1 ring-forest-800' : 'border-coffee-200'} shadow-sm flex flex-col">
-                    <img src="${item.img}" alt="${item.name}" class="w-full aspect-square object-cover bg-coffee-200">
-                    <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-                        <div>
-                            <h3 class="font-semibold text-sm leading-snug text-coffee-950">${item.name}</h3>
-                            <p class="font-bold text-sm text-forest-800 mt-1">${formatRupiah(item.price)}</p>
-                        </div>
-                        <div class="flex items-center justify-between bg-coffee-100 rounded-full p-1">
-                            <button onclick="changeQty(${item.id}, -1)" class="w-9 h-9 rounded-full bg-white text-xl font-bold disabled:opacity-40" ${qty ? '' : 'disabled'} aria-label="Kurangi ${item.name}">−</button>
-                            <span class="text-sm font-bold">${qty}</span>
-                            <button onclick="addToCart(${item.id})" class="w-9 h-9 rounded-full bg-forest-800 text-coffee-50 text-xl font-bold" aria-label="Tambah ${item.name}">+</button>
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
-
-            // Re-render icons inside dynamic content
-            if (window.lucide) lucide.createIcons();
-        }
-
-        // Putar animasi kotak menu (tidak ikut terulang saat tambah/kurang pesanan)
-        let animTimer;
-        function animateMenu(wait = 0) {
-            const grid = document.getElementById('menu-grid');
-            clearTimeout(animTimer);
-            grid.classList.remove('animate');
-            void grid.offsetWidth; // paksa animasi mulai dari awal
-            grid.style.setProperty('--wait', wait + 'ms');
-            grid.classList.add('animate');
-            animTimer = setTimeout(() => grid.classList.remove('animate'), wait + grid.children.length * 70 + 500);
-        }
-
-        // Event Filter Kategori
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeCategory = btn.getAttribute('data-category');
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-forest-800', 'text-coffee-50', 'shadow-sm');
-                    b.classList.add('bg-coffee-100', 'text-coffee-800');
-                });
-                btn.classList.remove('bg-coffee-100', 'text-coffee-800');
-                btn.classList.add('bg-forest-800', 'text-coffee-50', 'shadow-sm');
-                renderMenu();
-                animateMenu();
-            });
-        });
-
-        // Tambah item ke keranjang
-        function addToCart(itemId) {
-            const product = menuItems.find(i => i.id === itemId);
-            if (!product) return;
-
-            const existing = cart.find(i => i.id === itemId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...product, qty: 1 });
-            }
-            updateCartUI();
-        }
-
-        // Ubah jumlah item di keranjang
-        function changeQty(itemId, delta) {
-            const index = cart.findIndex(i => i.id === itemId);
-            if (index === -1) return;
-
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
-
-        // Update Tampilan Badge & Isi Drawer Keranjang
-        function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-            if (totalQty > 0) {
-                badge.textContent = totalQty;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            const container = document.getElementById('cart-items');
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-coffee-600">
-                        <div class="w-16 h-16 rounded-full bg-coffee-100 flex items-center justify-center mb-4">
-                            <i data-lucide="coffee" class="w-7 h-7 text-coffee-400"></i>
-                        </div>
-                        <p class="font-semibold text-coffee-900">Keranjang masih kosong</p>
-                        <p class="text-xs mt-1 max-w-xs">Pilih menu kopi, non-kopi, atau camilan dari daftar menu untuk mulai memesan.</p>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = cart.map(item => `
-                    <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-coffee-200/70 shadow-sm">
-                        <div class="min-w-0 flex-1">
-                            <h4 class="font-semibold text-sm text-coffee-950 truncate">${item.name}</h4>
-                            <p class="text-xs text-forest-800 font-medium mt-0.5">${formatRupiah(item.price)}</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-coffee-100 hover:bg-coffee-200 text-coffee-900 flex items-center justify-center transition-colors" aria-label="Kurangi">
-                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
-                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-forest-800 hover:bg-forest-900 text-coffee-50 flex items-center justify-center transition-colors" aria-label="Tambah">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
-            }
-
-            document.getElementById('cart-total').textContent = formatRupiah(totalPrice);
-            document.getElementById('bar-total').textContent = formatRupiah(totalPrice);
-            renderMenu();
-            if (window.lucide) lucide.createIcons();
-        }
-
-        // ===== Penyimpanan transaksi (di perangkat ini) =====
-        const STORE_KEY = 'kopisudut-kasir-v1';
-        function loadData() {
-            const raw = localStorage.getItem(STORE_KEY);
-            return raw ? JSON.parse(raw) : { sales: [], settlements: [] };
-        }
-        function saveData(data) { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
-
-        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        const pad = n => String(n).padStart(2, '0');
-        function dayKey(t) { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-        const fDate = t => new Date(t).toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-        const fTime = t => new Date(t).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
-        const fShort = t => `${new Date(t).toLocaleDateString('id-ID')} ${fTime(t)}`;
-
-        function summarize(sales) {
-            const items = {}, methods = {};
-            let total = 0, qty = 0;
-            sales.forEach(s => {
-                total += s.total;
-                methods[s.method] = (methods[s.method] || 0) + s.total;
-                s.items.forEach(i => {
-                    items[i.name] = items[i.name] || { qty: 0, total: 0 };
-                    items[i.name].qty += i.qty;
-                    items[i.name].total += i.qty * i.price;
-                    qty += i.qty;
-                });
-            });
-            return { items, methods, total, qty };
-        }
-
-        // ===== Cetak =====
-        const row = (a, b, cls = '') => `<tr class="${cls}"><td>${a}</td><td>${b}</td></tr>`;
-        const table = rows => `<table>${rows}</table>`;
-        const head = title => `<h1>KOPI SUDUT RUKO</h1><p class="c">${title}</p><hr>`;
-        function printHTML(html) {
-            const area = document.getElementById('print-area');
-            area.innerHTML = html;
-            // Ukur tinggi isi agar kertas hanya sepanjang struk (lebar 58mm)
-            area.style.cssText = 'display:block;position:absolute;left:-9999px;width:48mm;font:11px/1.3 monospace';
-            const height = Math.ceil(area.scrollHeight * 25.4 / 96) + 12;
-            area.style.cssText = '';
-            let page = document.getElementById('page-size');
-            if (!page) { page = document.createElement('style'); page.id = 'page-size'; document.head.appendChild(page); }
-            page.textContent = `@page { size: 58mm ${height}mm; margin: 0; }`;
-            window.print();
-        }
-        function receiptHTML(s) {
-            return head(fShort(s.time)) +
-                table(s.items.map(i => row(`${i.qty}x ${i.name}`, (i.qty * i.price).toLocaleString('id-ID'))).join('')) +
-                '<hr>' + table(row('TOTAL', formatRupiah(s.total), 'b') + row('Bayar', s.method)) +
-                (s.name ? `<p>Pemesan: ${esc(s.name)}</p>` : '') +
-                (s.note ? `<p>Catatan: ${esc(s.note)}</p>` : '') +
-                `<hr><p class="c">${s.no}<br>Terima kasih!</p>`;
-        }
-        function summaryHTML(title, sub, sales) {
-            const r = summarize(sales);
-            return head(title) + `<p>${sub}</p><hr><p class="b">Struk</p>` +
-                table(sales.map(s => row(`${s.no} ${fTime(s.time)} ${s.method}`, formatRupiah(s.total))).join('')) +
-                '<hr><p class="b">Item Terjual</p>' +
-                table(Object.entries(r.items).map(([n, v]) => row(`${n} x${v.qty}`, formatRupiah(v.total))).join('')) +
-                '<hr>' + table(Object.entries(r.methods).map(([m, v]) => row(m, formatRupiah(v))).join('') +
-                row('Jumlah struk', sales.length) + row('TOTAL', formatRupiah(r.total), 'b')) +
-                `<p class="c">Dicetak ${fShort(Date.now())}</p>`;
-        }
-
-        // ===== Checkout =====
-        function checkout() {
-            if (cart.length === 0) { showToast('Keranjang masih kosong'); return; }
-            const now = Date.now();
-            let sale;
-            try {
-                const data = loadData();
-                const n = data.sales.filter(s => dayKey(s.time) === dayKey(now)).length + 1;
-                sale = {
-                    id: now, time: now, no: `${dayKey(now).replace(/-/g, '')}-${String(n).padStart(3, '0')}`,
-                    items: cart.map(({ name, price, qty }) => ({ name, price, qty })),
-                    total: cart.reduce((t, i) => t + i.price * i.qty, 0),
-                    method: document.querySelector('input[name="pay"]:checked').value,
-                    name: document.getElementById('customer-name').value.trim(),
-                    note: document.getElementById('order-note').value.trim(),
-                    settlementId: null
-                };
-                data.sales.push(sale);
-                saveData(data);
-            } catch (e) {
-                showToast('Gagal menyimpan transaksi');
-                return;
-            }
-            cart = [];
-            document.getElementById('customer-name').value = '';
-            document.getElementById('order-note').value = '';
-            document.querySelector('input[name="pay"][value="Tunai"]').checked = true;
-            updateCartUI();
-            closeCart();
-            printHTML(receiptHTML(sale));
-        }
-
-        // ===== Pengaturan Menu (tersimpan di perangkat ini) =====
-        const MENU_KEY = 'kopisudut-menu-v1';
-        // ISI BARIS INI dengan URL database Firebase agar menu sama di semua HP
-        const DB_URL = 'https://kopisudut-a79aa-default-rtdb.asia-southeast1.firebasedatabase.app';   // contoh: https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app
-        const online = () => Boolean(DB_URL);
-        const menuURL = () => DB_URL.replace(/\/+$/, '') + '/menu.json';
-
-        function applyMenu(list) {
-            localStorage.setItem(MENU_KEY, JSON.stringify(list));
-            menuItems.splice(0, menuItems.length, ...list);
-            // Samakan isi keranjang dengan menu terbaru
-            cart = cart.filter(c => list.some(m => m.id === c.id))
-                       .map(c => ({ ...list.find(m => m.id === c.id), qty: c.qty }));
-            updateCartUI();
-        }
-        // Menu online disimpan sebagai teks JSON; null berarti belum pernah diisi
-        async function fetchMenu() {
-            const res = await fetch(menuURL(), { cache: 'no-store' });
-            if (!res.ok) throw new Error('baca');
-            const data = await res.json();
-            return data === null ? null : normalizeMenu(JSON.parse(data));
-        }
-        async function syncMenu() {
-            if (!online()) return;
-            try {
-                const list = await fetchMenu();
-                if (list && JSON.stringify(list) !== JSON.stringify(menuItems)) applyMenu(list);
-            } catch (e) {} // offline: pakai salinan terakhir di HP
-        }
-        const CATEGORIES = ['Kopi', 'Non-Kopi', 'Camilan'];
-        const NO_IMG = 'https://placehold.co/600x600/5c3a25/f5efe6?text=Menu';
-        const clean = t => String(t).replace(/[<>"`\\]/g, '').trim();
-        let draftImg = {};
-
-        // Data tersimpan atau file cadangan dirapikan dulu sebelum dipakai
-        function normalizeMenu(list) {
-            if (!Array.isArray(list)) throw new Error('format');
-            return list.map((m, n) => ({
-                id: Number(m.id) || Date.now() + n,
-                name: clean(m.name) || 'Tanpa nama',
-                price: Math.max(0, Math.round(Number(m.price) || 0)),
-                category: CATEGORIES.includes(m.category) ? m.category : 'Kopi',
-                img: clean(m.img) || NO_IMG
-            }));
-        }
-        function loadMenu() {
-            try {
-                const raw = localStorage.getItem(MENU_KEY);
-                if (raw) menuItems.splice(0, menuItems.length, ...normalizeMenu(JSON.parse(raw)));
-            } catch (e) {}
-        }
-        // change() menerima menu terbaru lalu mengembalikan menu yang sudah diubah
-        let saving = false;
-        async function storeMenu(change, msg) {
-            if (saving) return false;
-            saving = true;
-            try {
-                let list;
-                if (online()) {
-                    showToast('Menyimpan...');
-                    list = change((await fetchMenu()) || menuItems);
-                    const res = await fetch(menuURL(), { method: 'PUT', body: JSON.stringify(JSON.stringify(list)) });
-                    if (!res.ok) throw new Error('tulis');
-                } else {
-                    list = change(menuItems);
-                }
-                applyMenu(list);
-                showToast(msg);
-                return true;
-            } catch (e) {
-                showToast(online() ? 'Gagal simpan, cek internet' : 'Gagal simpan, memori penuh');
-                return false;
-            } finally { saving = false; }
-        }
-
-        const field = 'w-full px-3 py-2 text-sm rounded-xl border border-coffee-200 bg-white';
-        function menuForm(m) {
-            const key = m.id || 'new';
-            return `<div class="flex gap-3">
-                <label class="shrink-0 cursor-pointer text-center">
-                    <img id="img-${key}" src="${m.img || NO_IMG}" alt="" class="w-20 h-20 rounded-xl object-cover bg-coffee-200">
-                    <span class="block text-xs font-semibold text-forest-800 mt-1">Ganti foto</span>
-                    <input type="file" accept="image/*" class="hidden" onchange="pickImage(this, '${key}')">
-                </label>
-                <div class="flex-1 min-w-0 space-y-2">
-                    <input id="name-${key}" value="${m.name || ''}" placeholder="Nama menu" aria-label="Nama menu" class="${field}">
-                    <input id="price-${key}" type="number" min="0" inputmode="numeric" value="${m.price ?? ''}" placeholder="Harga" aria-label="Harga" class="${field}">
-                    <select id="cat-${key}" aria-label="Kategori" class="${field}">${CATEGORIES.map(c => `<option ${c === m.category ? 'selected' : ''}>${c}</option>`).join('')}</select>
-                </div>
-            </div>
-            <div class="flex gap-2 mt-3">${action(m.id ? 'Simpan' : 'Tambah Menu', `saveItem('${key}')`, true)}${m.id ? action('Hapus', `deleteItem(${m.id})`) : ''}</div>`;
-        }
-        function settingsHTML() {
-            draftImg = {};
-            const note = online() ? 'Perubahan berlaku di semua HP.' : 'Perubahan hanya berlaku di HP/perangkat ini.';
-            return `<p class="text-sm text-coffee-700">Ubah lalu tekan Simpan di tiap menu. ${note}</p>` + 
-                card(`<p class="font-bold mb-3">Menu Baru</p>` + menuForm({})) +
-                menuItems.map(m => card(menuForm(m))).join('') +
-                card(`<p class="font-bold mb-2">Cadangan / pindah HP</p><div class="flex flex-wrap items-center gap-2">${action('Unduh Cadangan', 'exportMenu()')}
-                    <label class="px-4 py-2 rounded-full text-sm font-semibold bg-coffee-100 text-coffee-900 cursor-pointer">Pulihkan<input type="file" accept=".json,application/json" class="hidden" onchange="importMenu(this)"></label></div>`);
-        }
-
-        // Foto dipotong persegi dan dikecilkan supaya muat di memori HP
-        function pickImage(input, key) {
-            const file = input.files[0];
-            if (!file) return;
-            const url = URL.createObjectURL(file);
-            const img = new Image();
-            img.onload = () => {
-                const side = Math.min(img.width, img.height);
-                const canvas = document.createElement('canvas');
-                canvas.width = canvas.height = 400;
-                canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 400, 400);
-                draftImg[key] = canvas.toDataURL('image/jpeg', 0.75);
-                document.getElementById('img-' + key).src = draftImg[key];
-                URL.revokeObjectURL(url);
-                showToast('Foto siap, tekan tombol simpan');
-            };
-            img.onerror = () => { URL.revokeObjectURL(url); showToast('Foto tidak bisa dibaca'); };
-            img.src = url;
-        }
-        // Simpan hanya satu kartu; isian di kartu lain dibiarkan
-        async function saveItem(key) {
-            const name = clean(document.getElementById('name-' + key).value);
-            const price = document.getElementById('price-' + key).value;
-            if (!name || price === '' || Number(price) < 0) { showToast('Isi nama dan harga dulu'); return; }
-            const old = menuItems.find(m => String(m.id) === key);
-            const item = {
-                id: old ? old.id : Date.now(), name, price: Math.round(Number(price)),
-                category: document.getElementById('cat-' + key).value,
-                img: draftImg[key] || (old ? old.img : NO_IMG)
-            };
-            const change = list => list.some(m => m.id === item.id) ? list.map(m => m.id === item.id ? item : m) : [...list, item];
-            if (await storeMenu(change, 'Menu disimpan') && !old) openPanel('settings');
-        }
-        async function deleteItem(id) {
-            if (!confirm('Hapus menu ini?')) return;
-            if (await storeMenu(list => list.filter(m => m.id !== id), 'Menu dihapus')) openPanel('settings');
-        }
-        function exportMenu() {
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([JSON.stringify(menuItems)], { type: 'application/json' }));
-            a.download = 'menu-kopisudut.json';
-            a.click();
-        }
-        async function importMenu(input) {
-            try {
-                const list = normalizeMenu(JSON.parse(await input.files[0].text()));
-                if (!confirm('Ganti semua menu dengan isi cadangan?')) return;
-                if (await storeMenu(() => list, 'Menu dipulihkan')) openPanel('settings');
-            } catch (e) { showToast('File cadangan tidak valid'); }
-        }
-
-        // ===== Panel =====
-        const card = html => `<div class="bg-white border border-coffee-200 rounded-2xl p-4">${html}</div>`;
-        const line = (a, b, cls = '') => `<div class="flex justify-between gap-3 text-sm py-0.5 ${cls}"><span>${a}</span><span class="shrink-0">${b}</span></div>`;
-        const action = (label, fn, main) => `<button onclick="${fn}" class="px-4 py-2 rounded-full text-sm font-semibold ${main ? 'bg-forest-800 text-coffee-50' : 'bg-coffee-100 text-coffee-900'}">${label}</button>`;
-        const empty = text => `<p class="text-center text-sm text-coffee-600 py-10">${text}</p>`;
-        const itemLines = items => Object.entries(items).map(([n, v]) => line(`${n} × ${v.qty}`, formatRupiah(v.total))).join('');
-        const byDay = sales => sales.reduce((g, s) => ((g[dayKey(s.time)] ||= []).push(s), g), {});
-        const newestDays = sales => Object.entries(byDay(sales)).sort((a, b) => b[0].localeCompare(a[0]));
-
-        function openPanel(type) {
-            setMobileMenu(false);
-            let data;
-            try { data = loadData(); } catch (e) { showToast('Data tidak bisa dibaca'); return; }
-            let html = '';
-
-            if (type === 'settings') html = settingsHTML();
-
-            if (type === 'history') {
-                html = newestDays(data.sales).map(([, list]) => {
-                    const r = summarize(list);
-                    return card(`<p class="font-bold mb-2">${fDate(list[0].time)}</p>${itemLines(r.items)}${line(`${r.qty} item terjual`, formatRupiah(r.total), 'font-bold border-t border-coffee-200 mt-2 pt-2')}
-                        <details class="mt-2"><summary class="text-sm text-forest-800 font-semibold cursor-pointer">Lihat ${list.length} struk</summary>
-                        ${[...list].reverse().map(s => `<div class="flex items-center justify-between gap-2 py-2 border-b border-coffee-100 text-sm"><span>${s.no} · ${fTime(s.time)}<br>${formatRupiah(s.total)} · ${s.method}</span>${action('Cetak', `printSale(${s.id})`)}</div>`).join('')}
-                        </details>`);
-                }).join('') || empty('Belum ada makanan atau minuman terjual.');
-            }
-
-            if (type === 'settlement') {
-                const open = data.sales.filter(s => !s.settlementId);
-                const r = summarize(open);
-                html = card(`<p class="font-bold mb-2">Struk belum ditutup</p>` + (open.length
-                    ? open.map(s => line(`${s.no} · ${fShort(s.time)} · ${s.method}`, formatRupiah(s.total))).join('') +
-                      `<div class="border-t border-coffee-200 mt-2 pt-2">${Object.entries(r.methods).map(([m, v]) => line(m, formatRupiah(v))).join('')}${line(`Total ${open.length} struk`, formatRupiah(r.total), 'font-bold text-base')}</div>
-                      <div class="flex flex-wrap gap-2 mt-3">${action('Tutup Kasir & Print', 'closeRegister()', true)}${action('Print saja', 'printOpen()')}</div>`
-                    : empty('Belum ada struk baru.')));
-                html += '<p class="font-bold pt-2">Riwayat Tutup Kasir</p>';
-                html += [...data.settlements].reverse().map(x => {
-                    const list = data.sales.filter(s => s.settlementId === x.id);
-                    return card(line(`${fDate(x.time)}, ${fTime(x.time)}<br>${list.length} struk`, formatRupiah(summarize(list).total), 'font-semibold') + `<div class="mt-2">${action('Print', `printSettlement(${x.id})`)}</div>`);
-                }).join('') || empty('Belum pernah tutup kasir.');
-            }
-
-            if (type === 'report') {
-                const days = newestDays(data.sales);
-                html = days.length ? `<div>${action('Print Semua Hari', 'printAllDays()', true)}</div>` : empty('Belum ada data laporan.');
-                html += days.map(([key, list]) => {
-                    const r = summarize(list);
-                    return card(`<p class="font-bold mb-2">${fDate(list[0].time)}</p>
-                        ${line('Jumlah struk', list.length)}${line('Item terjual', r.qty)}
-                        ${Object.entries(r.methods).map(([m, v]) => line(m, formatRupiah(v))).join('')}
-                        ${line('Total', formatRupiah(r.total), 'font-bold')}
-                        <div class="mt-3">${action('Print Laporan', `printDay('${key}')`, true)}</div>`);
-                }).join('');
-            }
-
-            document.getElementById('panel-title').textContent = { history: 'History', settlement: 'Settlement', report: 'Report', settings: 'Pengaturan Menu' }[type];
-            document.getElementById('panel-body').innerHTML = html;
-            document.getElementById('panel').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-            document.body.classList.add('overflow-hidden');
-        }
-        function closePanel() {
-            document.getElementById('panel').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-        }
-
-        function printSale(id) { printHTML(receiptHTML(loadData().sales.find(s => s.id === id))); }
-        function printDay(key) {
-            const list = byDay(loadData().sales)[key];
-            printHTML(summaryHTML('LAPORAN HARIAN', fDate(list[0].time), list));
-        }
-        function printAllDays() {
-            const days = newestDays(loadData().sales);
-            const rows = days.map(([, l]) => row(`${fDate(l[0].time)}<br>${l.length} struk`, formatRupiah(summarize(l).total))).join('');
-            printHTML(head('REKAP LAPORAN') + table(rows) + '<hr>' + table(row('TOTAL', formatRupiah(summarize(loadData().sales).total), 'b')));
-        }
-        function printOpen() {
-            printHTML(summaryHTML('REKAP SEMENTARA', fDate(Date.now()), loadData().sales.filter(s => !s.settlementId)));
-        }
-        function printSettlement(id) {
-            const data = loadData();
-            const x = data.settlements.find(s => s.id === id);
-            printHTML(summaryHTML('SETTLEMENT / TUTUP KASIR', `${fDate(x.time)}, ${fTime(x.time)}`, data.sales.filter(s => s.settlementId === id)));
-        }
-        function closeRegister() {
-            if (!confirm('Tutup kasir sekarang? Struk yang belum ditutup akan dikunci ke settlement ini.')) return;
-            const id = Date.now();
-            try {
-                const data = loadData();
-                data.sales.forEach(s => { if (!s.settlementId) s.settlementId = id; });
-                data.settlements.push({ id, time: id });
-                saveData(data);
-            } catch (e) { showToast('Gagal tutup kasir'); return; }
-            openPanel('settlement');
-            printSettlement(id);
-        }
-
-        // Pindah halaman
-        function showPage(page) {
-            ['tentang', 'lokasi'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== page));
-            document.getElementById('page-menu').classList.toggle('hidden', page !== 'menu');
-            document.getElementById('cart-bar').classList.toggle('hidden', page !== 'menu');
-            setMobileMenu(false);
-            closePanel();
-            window.scrollTo(0, 0);
-        }
-
-        // Kontrol Modal Keranjang
-        function openCart() {
-            document.getElementById('cart-modal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
-        }
-        function closeCart() {
-            document.getElementById('cart-modal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-        }
-
-        // Kontrol Mobile Menu
-        function setMobileMenu(open) {
-            document.getElementById('mobile-menu').classList.toggle('hidden', !open);
-            document.getElementById('burger').classList.toggle('open', open);
-            document.getElementById('burger').setAttribute('aria-expanded', open);
-        }
-        function toggleMobileMenu() {
-            setMobileMenu(document.getElementById('mobile-menu').classList.contains('hidden'));
-        }
-
-        // Toast Notification
-        let toastTimeout;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-3');
-            }, 2200);
-        }
-
-        // Inisialisasi saat halaman dimuat
-        window.addEventListener('DOMContentLoaded', () => {
-            loadMenu();
-            renderMenu();
-            updateCartUI();
-            animateMenu(1800); // mulai setelah animasi pembuka
-            if (window.lucide) lucide.createIcons();
-            // Ambil menu online saat dibuka, saat kembali ke aplikasi, dan tiap 30 detik
-            syncMenu();
-            document.addEventListener('visibilitychange', () => { if (!document.hidden) syncMenu(); });
-            setInterval(syncMenu, 30000);
-        });
-    </script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
-                // Simpan halaman dan pustaka pada kunjungan pertama agar bisa dibuka offline
-                const urls = [location.href, ...performance.getEntriesByType('resource').map(r => r.name)];
-                caches.open('kopisudut-v1').then(c => urls.forEach(u =>
-                    fetch(u, { mode: u.startsWith(location.origin) ? 'same-origin' : 'no-cors' }).then(r => c.put(u, r)).catch(() => {})));
-            });
-        }
-    </script>
+/* ---------- tampilan ---------- */
+function draw(){
+ $('app').className=page==='menu'?'':'wide';
+ $('nav').innerHTML=`<h1>${esc(cfg.toko)}</h1>`+Object.entries(PAGES).map(([k,v])=>`<button class="${page===k?'on':''}" onclick="go('${k}')">${v}</button>`).join('')+'<button class="out" onclick="logout()">Logout</button>';
+ let h=`<h2>${PAGES[page]}</h2>`;
+ if(page==='menu'){
+  h=`<input type="search" placeholder="Cari menu makanan & minuman..." value="${esc(q)}" oninput="q=this.value;$('grid').innerHTML=grid()">
+  <div class="cats">${['Semua',...CATS].map(c=>`<button class="${cat===c?'on':'soft'}" onclick="cat='${c}';draw()">${c}</button>`).join('')}</div><div class="grid" id="grid">${grid()}</div>`;
+ }else if(page==='produk'){
+  h+=`<p style="margin-bottom:12px"><button class="dark" onclick="editProduct()">+ Tambah Produk</button></p>`+table(['ID','Gambar','Nama','Kategori','Modal (HPP)','Harga Jual','Status','Aksi'],menu.map((m,i)=>`<tr><td>P${String(i+1).padStart(3,'0')}</td><td>${pic(m)}</td><td>${esc(m.name)}</td><td>${m.category}</td><td>${rp(extra[m.id]?.hpp||0)}</td><td>${rp(m.price)}</td><td>${extra[m.id]?.active===false?'Nonaktif':'Aktif'}</td><td>${btn('Edit',`editProduct(${m.id})`)}</td></tr>`),'Belum ada produk');
+ }else if(page==='orders'){
+  h+=orderTable(db.orders.filter(o=>day(o.time)===day(Date.now())||o.status==='open'),o=>o.status==='open'?btn('Buka',`openOrder(${o.id})`):o.status==='paid'?btn('Struk',`reprint(${o.id})`):'','Belum ada order hari ini');
+ }else if(page==='bills'){
+  h+=orderTable(db.orders.filter(o=>o.status==='open'),o=>btn('Bayar / Ubah',`openOrder(${o.id})`)+btn('Batalkan',`voidOrder(${o.id})`),'Tidak ada tagihan yang belum dibayar');
+ }else if(page==='history'){
+  h+=orderTable(paid(),o=>btn('Struk',`reprint(${o.id})`),'Belum ada transaksi');
+ }else if(page==='settle'){
+  const l=paid().filter(o=>!o.settled),r=sum(l);
+  h=`<h2>Settlement (Tutup Kasir)</h2><div class="stats">${stat('Tanggal',new Date().toLocaleDateString('id-ID'))}${stat('Transaksi belum disetor',l.length)}${stat('Total pendapatan',rp(r.total))}${stat('Uang tunai',rp(r.methods.Tunai||0))}</div>${itemTable(r)}<div class="card" style="margin:12px 0"><table>${summaryRows(r)}</table></div><div class="row"><button ${l.length?'':'disabled'} onclick="printSettle()">Print Rekap</button><button class="dark" ${l.length?'':'disabled'} onclick="settle()">Tutup Kasir</button></div>`;
+ }else if(page==='report'){
+  const l=inRange(),r=sum(l);
+  h=`<h2>Laporan Penjualan Detail</h2><div class="card row wrap" style="margin-bottom:12px"><label style="flex:1">Dari<input type="date" value="${from}" onchange="from=this.value;draw()"></label><label style="flex:1">Sampai<input type="date" value="${to}" onchange="to=this.value;draw()"></label><button class="dark" onclick="printReport()">Download PDF A4</button></div>
+  <div class="stats">${stat('Total transaksi',l.length)}${stat('Produk terjual',r.qty)}${stat('Total modal (HPP)',rp(r.hpp))}${stat('Penjualan bersih',rp(r.net))}${stat('Laba kotor',rp(r.net-r.hpp))}${stat('Total diterima',rp(r.total))}</div>${orderTable(l,o=>btn('Struk',`reprint(${o.id})`),'Tidak ada transaksi pada tanggal ini')}<div style="height:12px"></div>${itemTable(r)}`;
+ }else{
+  h+=`<form class="card" style="display:grid;gap:10px;max-width:420px" onsubmit="saveCfg(event)"><label>Nama toko<input id="s-toko" required value="${esc(cfg.toko)}"></label><label>Biaya layanan (%)<input id="s-service" type="number" min="0" step="0.5" value="${cfg.service}"></label><label>Pajak (%)<input id="s-pajak" type="number" min="0" step="0.5" value="${cfg.pajak}"></label><label>Jumlah meja<input id="s-meja" type="number" min="1" value="${cfg.meja}"></label><button class="dark">Simpan</button></form>
+  <div class="card" style="max-width:420px;margin-top:12px"><p class="mute" style="margin-bottom:8px">Transaksi hanya tersimpan di perangkat ini. Unduh cadangan secara rutin.</p><button onclick="backup()">Unduh cadangan</button> <label class="mute">Pulihkan<input type="file" accept=".json" onchange="restore(this)"></label></div>`;
+ }
+ $('main').innerHTML=h;
+ if(page==='menu')drawOrder();
+}
+// Bawa riwayat dari kasir lama (sekali saja)
+if(!db.imported){
+ const old=get('kopisudut-kasir-v1',{sales:[]}).sales||[];
+ old.forEach(s=>db.orders.push({id:s.id,no:s.no,time:s.time,paidAt:s.time,status:'paid',type:'Take Away',table:'1',items:s.items,disc:0,kasir:'-',serviceRate:0,taxRate:0,method:s.method,cash:s.total,settled:s.settlementId!=null}));
+ db.orders.sort((a,b)=>a.time-b.time);db.imported=true;put('ks-pos',db);
+}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('login').hidden=!!user;
+draw();sync();
+</script>
 </body>
 </html>
