@@ -21,7 +21,7 @@ input,select{border:1px solid var(--line);background:var(--white);border-radius:
 #app.wide{grid-template-columns:200px 1fr}
 #app.wide #order{display:none}
 nav{background:var(--white);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 0;overflow:auto}
-nav h1{font:700 18px Georgia,serif;text-align:center;padding:0 10px 18px}
+nav h1{font:700 15px Georgia,serif;display:flex;align-items:center;gap:8px;padding:0 10px 18px 14px}
 nav button{border:0;border-radius:0;text-align:left;padding:12px 22px;background:none;color:var(--mute);white-space:nowrap}
 nav button.on{background:var(--ink);color:var(--cream)}
 nav .out{margin-top:auto}
@@ -61,7 +61,7 @@ dialog form{display:grid;gap:10px}
 @media(max-width:900px){
  #app,#app.wide{display:block;height:auto}
  nav{flex-direction:row;padding:0;position:sticky;top:0;z-index:2;overflow-x:auto;border-bottom:1px solid var(--line)}
- nav h1{display:none} nav .out{margin:0}
+ nav h1{padding:4px 6px 4px 10px} nav h1 span:not(.mark){display:none} nav .out{margin:0}
  main{padding:14px} #order{border-left:0;border-top:1px solid var(--line)}
  #app:not(.wide)~#bar.has{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:3}
 }
@@ -74,26 +74,33 @@ dialog form{display:grid;gap:10px}
  #print.struk{width:48mm;margin:0 auto;font:11px/1.3 monospace}
  #print hr{border:0;border-top:1px dashed #000;margin:5px 0}
 }
-#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--ink);color:var(--cream);animation:out .5s ease 1.8s forwards}
-#splash svg{background:var(--cream);border-radius:24px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
-#splash b{font:700 24px Georgia,serif;animation:pop .6s ease .35s both}
-@keyframes pop{from{opacity:0;transform:scale(.5)}}
-@keyframes out{to{opacity:0;visibility:hidden}}
+/* Animasi masuk */
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 50%,#3a2f22 0,#1d1813 28%,#0d0b09 62%)}
+#fly{position:fixed;z-index:102;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;color:var(--cream);pointer-events:none}
+#fly svg{width:100%;height:100%;display:block}
+#fly b{position:absolute;top:82px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 14px Georgia,serif;letter-spacing:.08em}
+#splash[hidden],#fly[hidden]{display:none}
+#view{background:var(--cream);min-height:100vh;min-height:100dvh}
+.mark{display:inline-block;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--cream);vertical-align:middle;flex:none}
+.mark svg{width:100%;height:100%;display:block}
 #shine{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
 #shine::before{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,214,140,.16) 35%,rgba(255,255,255,.45) 50%,rgba(255,214,140,.16) 65%,transparent);transform:translateX(-150%) skewX(-18deg);animation:shine 4.5s ease-in-out 2.2s infinite}
 @keyframes shine{0%{transform:translateX(-150%) skewX(-18deg)}55%,100%{transform:translateX(350%) skewX(-18deg)}}
-@media(prefers-reduced-motion:reduce){#splash svg,#splash b{animation:none}#shine{display:none}}
+@media(prefers-reduced-motion:reduce){#shine{display:none}}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg width="88" height="88" viewBox="0 0 84 84"><path d="M24 34h30v14a15 15 0 0 1-30 0zM54 37h4a7 7 0 0 1 0 14h-5M22 68h36M34 27v-8M44 27v-8" fill="none" stroke="#141210" stroke-width="3" stroke-linecap="round"/></svg><b>Kopi Sudut Ruko</b></div>
+<div id="splash" aria-hidden="true"></div>
+<div id="fly" aria-hidden="true"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M24 34h30v14a15 15 0 0 1-30 0zM54 37h4a7 7 0 0 1 0 14h-5M22 68h36M34 27v-8M44 27v-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><b>Kopi Sudut Ruko</b></div>
+<div id="view">
 <div id="shine" aria-hidden="true"></div>
 <div id="login"><form class="card" style="width:min(320px,90vw);display:grid;gap:12px" onsubmit="login(event)">
  <h2 style="margin:0;text-align:center">Kopi Sudut Ruko</h2>
  <input id="kasir" placeholder="Nama petugas kasir" required maxlength="30">
  <button class="dark">Masuk</button></form></div>
 <div id="app"><nav id="nav"></nav><main id="main"></main><aside id="order"></aside></div>
-<button id="bar" class="dark" onclick="$('order').scrollIntoView({behavior:'smooth'})"></button><dialog id="dlg"></dialog><div id="toast"></div><div id="print"></div>
+<button id="bar" class="dark" onclick="$('order').scrollIntoView({behavior:'smooth'})"></button></div>
+<dialog id="dlg"></dialog><div id="toast"></div><div id="print"></div>
 <script>
 const DB_URL='https://kopisudut-a79aa-default-rtdb.asia-southeast1.firebasedatabase.app';
 const CATS=['Kopi','Non-Kopi','Camilan'];
@@ -137,7 +144,7 @@ async function saveMenu(change){
 }
 
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2500)}
-function login(e){e.preventDefault();user=$('kasir').value.trim();if(!user)return;put('ks-user',user);$('login').hidden=true;draw()}
+function login(e){e.preventDefault();user=$('kasir').value.trim();if(!user)return;put('ks-user',user);$('login').hidden=true;draw();intro()}
 function logout(){user='';put('ks-user','');$('kasir').value='';$('login').hidden=false}
 function go(p){page=p;draw();$('main').scrollTop=0}
 const pic=m=>m&&m.img?`<img class="pic" src="${esc(m.img)}" alt="" onerror="this.outerHTML=tile()">`:tile();
@@ -296,7 +303,7 @@ async function restore(input){
 /* ---------- tampilan ---------- */
 function draw(){
  $('app').className=page==='menu'?'':'wide';
- $('nav').innerHTML=`<h1>${esc(cfg.toko)}</h1>`+Object.entries(PAGES).map(([k,v])=>`<button class="${page===k?'on':''}" onclick="go('${k}')">${v}</button>`).join('')+'<button class="out" onclick="logout()">Logout</button>';
+ $('nav').innerHTML=`<h1><span class="mark"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M24 34h30v14a15 15 0 0 1-30 0zM54 37h4a7 7 0 0 1 0 14h-5M22 68h36M34 27v-8M44 27v-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span>${esc(cfg.toko)}</span></h1>`+Object.entries(PAGES).map(([k,v])=>`<button class="${page===k?'on':''}" onclick="go('${k}')">${v}</button>`).join('')+'<button class="out" onclick="logout()">Logout</button>';
  let h=`<h2>${PAGES[page]}</h2>`;
  if(page==='menu'){
   h=`<input type="search" placeholder="Cari menu makanan & minuman..." value="${esc(q)}" oninput="q=this.value;$('grid').innerHTML=grid()">
@@ -332,6 +339,32 @@ if(!db.imported){
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('login').hidden=!!user;
 draw();sync();
+
+/* ---------- animasi masuk: logo terbang ke pojok, layar terbuka melingkar ---------- */
+let introRun=0;
+function intro(){
+ const splash=$('splash'),fly=$('fly'),view=$('view'),name=fly.querySelector('b'),run=++introRun;
+ let anims=[];
+ const done=()=>{if(run!==introRun)return;splash.hidden=fly.hidden=true;view.style.cssText='';anims.forEach(a=>a.cancel())};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!view.animate)return done();
+ scrollTo(0,0);splash.hidden=fly.hidden=false;
+ view.style.cssText='position:relative;z-index:101;clip-path:circle(0 at 0 0)';
+ const play=(el,frames,o)=>{const a=el.animate(frames,{fill:'both',...o});anims.push(a);return a};
+ const mark=$('login').hidden?document.querySelector('.mark').getBoundingClientRect():{left:18,top:18,width:38,height:38};
+ const x=mark.left+mark.width/2,y=mark.top+mark.height/2,r=Math.hypot(innerWidth,innerHeight)*1.15;
+ play(fly,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+ play(name,[{opacity:0},{opacity:.7,offset:.3},{opacity:.7,offset:.75},{opacity:0}],{duration:900});
+ play(fly,[{transform:'none',opacity:1},{transform:`translate(${x-innerWidth/2}px,${y-innerHeight/2}px) scale(${mark.width/72})`,opacity:1}],{delay:750,duration:450,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+ play(fly,[{opacity:1},{opacity:0}],{delay:1250,duration:150,fill:'forwards'});
+ const open=play(view,[{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${r}px at ${x}px ${y}px)`}],{delay:1050,duration:900,easing:'cubic-bezier(.55,0,.35,1)'});
+ // isi halaman muncul bergantian
+ const parts=$('login').hidden?document.querySelectorAll('#nav button,#main>*:not(.grid),.grid>*,#order>*'):document.querySelectorAll('#login form>*');
+ [...parts].slice(0,40).forEach((el,i)=>play(el,[{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{delay:1300+Math.min(i,20)*45,duration:400,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+ Promise.all(anims.map(a=>a.finished)).then(done,()=>{});
+ open.onfinish=()=>{if(run===introRun){view.style.clipPath='none';splash.hidden=true}};
+ setTimeout(done,3500);
+}
+intro();
 </script>
 </body>
 </html>
